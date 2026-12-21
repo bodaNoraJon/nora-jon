@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="eu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Nora y Jon · 6 de marzo de 2027</title>
+<title>Nora eta Jon · 2027ko martxoaren 6a</title>
 <meta name="theme-color" content="#faf7f0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:wght@400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet">
@@ -44,7 +44,6 @@ h1{font-size:clamp(47px,12vw,66px);margin-top:17px;color:var(--green);letter-spa
 .lead{margin:24px auto 0;max-width:30em;text-align:left;line-height:1.62}
 .lead p{margin:0 0 10px}
 .pol{position:relative;width:min(78%,285px);max-width:285px;margin:22px auto 21px;background:#fffdf9;padding:9px 9px 25px;box-shadow:0 2px 6px rgba(53,41,31,.10),0 9px 24px rgba(53,41,31,.10);transform:rotate(-2deg)}
-.pol::before{content:"";position:absolute;top:-9px;left:50%;width:78px;height:20px;background:#d6c6a5a6;transform:translateX(-50%) rotate(5deg);clip-path:polygon(2% 5%,97% 0,100% 95%,0 100%);z-index:2}
 .pol img{display:block;width:100%;height:auto}
 .pol figcaption{font-family:"La Belle Aurore",cursive;font-size:20px;color:#3b3a33;margin-top:6px}
 .info{margin:28px 0 0;padding:19px 0 12px;border-top:1px solid var(--line);display:grid;gap:14px}
@@ -55,21 +54,21 @@ h1{font-size:clamp(47px,12vw,66px);margin-top:17px;color:var(--green);letter-spa
 .letter-divider{width:48px;height:1px;background:var(--line);margin:30px auto 0}
 </style>
 
-<div class="lang" role="group" aria-label="Hizkuntza / Idioma"><button type="button" data-l="eu" aria-pressed="false">Euskara</button><button type="button" data-l="es" aria-pressed="true">Castellano</button></div>
-<figure class="pol"><img src="foto.jpeg" width="813" height="1040" data-talt="alt" alt="Nora y Jon sonriendo; ella sujeta una tarjeta de invitación de su boda"></figure>
-<h1 data-t="sign">Nora y Jon</h1>
+<div class="lang" role="group" aria-label="Hizkuntza / Idioma"><button type="button" data-l="eu" aria-pressed="true">Euskara</button><button type="button" data-l="es" aria-pressed="false">Castellano</button></div>
+<figure class="pol"><img src="foto.jpeg" width="813" height="1040" data-talt="alt" alt="Nora eta Jon irribarrez; Norak ezkontzako gonbidapen-txartel bat dauka eskuan"></figure>
+<h1 data-t="sign">Nora eta Jon</h1>
 <div class="lead">
-<p data-t="hello">Queridos amigos y familia:</p>
-<p data-t="p1">Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.</p>
+<p data-t="hello">Lagun eta senide maiteok:</p>
+<p data-t="p1">2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dogu.</p>
 </div>
 <dl class="info">
-<div><dt data-t="dFecha">Fecha</dt><dd data-t="fecha">Sábado, 6 de marzo de 2027</dd></div>
-<div><dt data-t="dCere">Ceremonia</dt><dd><span data-t="church">Iglesia de Andra Maria eliza</span> · 12:00</dd></div>
-<div><dt data-t="dCele">Celebración</dt><dd>Torre Loizaga</dd></div>
+<div><dt data-t="dFecha">Data</dt><dd data-t="fecha">2027ko martxoaren 6a, zapatua</dd></div>
+<div><dt data-t="dCere">Zeremonia</dt><dd><span data-t="church">Andra Mari eliza</span> · 12:00</dd></div>
+<div><dt data-t="dCele">Ospakizuna</dt><dd>Torre Loizaga</dd></div>
 
 </dl>
-<div class="mapa"><img src="plannign.png" width="1536" height="1024" data-talt="mapAlt" alt="Mapa: de la iglesia de Andra Maria a Torre Loizaga en autobús. Autobuses de vuelta a las 23:00 y a la 01:00."></div>
-<p class="transport" data-t="transport">Autobuses de vuelta: 23:00 y 01:00</p>
+<div class="mapa"><img src="planning.png" width="1536" height="1024" data-talt="mapAlt" alt="Mapa: Andra Mari elizatik Loizaga dorrera autobusez. Itzulerako autobusak: 23:00 eta 01:00."></div>
+<p class="transport" data-t="transport">Itzulerako autobusak: 23:00 eta 01:00</p>
 <p class="small" id="cd"></p>
 <div class="letter-divider" aria-hidden="true"></div>
 
@@ -130,54 +129,54 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .sign .n{font-family:"La Belle Aurore",cursive;font-size:36px;line-height:1.3;color:var(--green);margin-top:2px}
 </style>
 <section class="rsvp" id="rsvp">
-<h2 data-t="q">¿Vienes?</h2>
-<p class="sub" data-t="sub">Cuéntanos si podrás estar.</p>
+<h2 data-t="q">Etorriko zara?</h2>
+<p class="sub" data-t="sub">Esan iezaguzu etorriko zaren ala ez.</p>
 <form id="f" novalidate>
-<label for="nm" data-t="name">Tu nombre y apellidos</label>
+<label for="nm" data-t="name">Zure izen-abizenak</label>
 <input type="text" id="nm" autocomplete="name">
 <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-<div class="choice" role="group" id="attg" aria-label="Asistencia">
-<button type="button" class="opt" id="yes" aria-pressed="false" data-t="yes">¡Sí, iré!</button>
-<button type="button" class="opt" id="no" aria-pressed="false" data-t="no">No puedo ir</button>
+<div class="choice" role="group" id="attg" aria-label="Etorrera">
+<button type="button" class="opt" id="yes" aria-pressed="false" data-t="yes">Bai joango naz</button>
+<button type="button" class="opt" id="no" aria-pressed="false" data-t="no">Ezin naz joan</button>
 </div>
 <div id="siB" hidden>
-<p class="lab" data-t="menuMe">Tu menú</p>
+<p class="lab" data-t="menuMe">Zure menua</p>
 <div class="seg" id="mymenu" role="group">
-<button type="button" data-m="normal" aria-pressed="true" data-t="normal">Normal</button>
-<button type="button" data-m="vegetariano" aria-pressed="false" data-t="veg">Vegetariano</button>
-<button type="button" data-m="infantil" aria-pressed="false" data-t="kidMenu">Infantil</button>
+<button type="button" data-m="normal" aria-pressed="true" data-t="normal">Arrunta</button>
+<button type="button" data-m="vegetariano" aria-pressed="false" data-t="veg">Begetarianoa</button>
+<button type="button" data-m="infantil" aria-pressed="false" data-t="kidMenu">Haurrena</button>
 </div>
-<p class="lab" data-t="who">¿Con quién vienes?</p>
+<p class="lab" data-t="who">Norekin etorriko zara?</p>
 <div class="pills" id="pills">
-<button type="button" class="pill" data-w="solo" aria-pressed="false" data-t="solo">Voy solo/a</button>
-<button type="button" class="pill" data-w="acomp" aria-pressed="false" data-t="acomp">Voy acompañado/a</button>
+<button type="button" class="pill" data-w="solo" aria-pressed="false" data-t="solo">Bakarrik noa</button>
+<button type="button" class="pill" data-w="acomp" aria-pressed="false" data-t="acomp">Norbaitegaz noa</button>
 </div>
 <div id="comp"></div>
 <div class="adds" id="adds" hidden>
-<button type="button" class="link" id="add" data-t="add">+ Añadir otra persona</button>
-<button type="button" class="link" id="addKid" data-t="addKid">+ Añadir un niño/a</button>
+<button type="button" class="link" id="add" data-t="add">+ Beste pertsona bat gehitu</button>
+<button type="button" class="link" id="addKid" data-t="addKid">+ Haur bat gehitu</button>
 </div>
-<label for="al" data-t="al">Alergias o intolerancias (opcional)</label>
-<textarea id="al" rows="2" data-tp="alPh" placeholder="Tuyas o de quien venga contigo"></textarea>
+<label for="al" data-t="al">Alergiak edo intolerantziak (aukerakoa)</label>
+<textarea id="al" rows="2" data-tp="alPh" placeholder="Zureak edo zurekin datorrenarenak"></textarea>
 </div>
 <div id="noB" hidden>
-<label for="ms" data-t="ms">¿Quieres dejarnos un mensaje? (opcional)</label>
+<label for="ms" data-t="ms">Mezuren bat utzi nahi diguzu? (aukerakoa)</label>
 <textarea id="ms" rows="3"></textarea>
 </div>
 <p class="err" id="err" role="alert"></p>
-<button class="send" id="send" type="submit" hidden data-t="send">Enviar respuesta</button>
+<button class="send" id="send" type="submit" hidden data-t="send">Erantzuna bidali</button>
 </form>
 <div class="thx" id="thx" hidden>
 <h3 id="tt"></h3>
 <p id="tp"></p>
-<button type="button" class="link" id="edit" data-t="edit">Cambiar mi respuesta</button>
-<p class="pv" id="pv" hidden data-t="pv">Vista previa: esta respuesta todavía no se guarda en ningún sitio.</p>
+<button type="button" class="link" id="edit" data-t="edit">Nire erantzuna aldatu</button>
+<p class="pv" id="pv" hidden data-t="pv">Aurrebista: erantzun hau oraindik ez da inon gordetzen.</p>
 </div>
 </section>
 
 <div class="sign">
-<p data-t="hug">Un abrazo,</p>
-<p class="n" data-t="sign">Nora y Jon</p>
+<p data-t="hug">Besarkada bat,</p>
+<p class="n" data-t="sign">Nora eta Jon</p>
 </div>
 <div class="botanical" aria-hidden="true"><span class="sprig a"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sprig b"><i></i><i></i><i></i><i></i><i></i></span></div>
 </main>
@@ -205,12 +204,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
     },
     eu: {
       doc:'Nora eta Jon · 2027ko martxoaren 6a', dateLine:'2026ko abendua', sign:'Nora eta Jon', hello:'Lagun eta senide maiteok:',
-      p1:'2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dugu.',
-      dFecha:'Data', dCere:'Zeremonia', dCele:'Ospakizuna', church:'Andra Mari eliza', transport:'Itzulerako autobusak: 23:00 eta 01:00', mapAlt:'Mapa: Andra Mari elizatik Loizaga dorrera autobusez. Itzulerako autobusak: 23:00 eta 01:00.', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, larunbata', tbd:'Zehazteke',
+      p1:'2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dogu.',
+      dFecha:'Data', dCere:'Zeremonia', dCele:'Ospakizuna', church:'Andra Mari eliza', transport:'Itzulerako autobusak: 23:00 eta 01:00', mapAlt:'Mapa: Andra Mari elizatik Loizaga dorrera autobusez. Itzulerako autobusak: 23:00 eta 01:00.', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, zapatua', tbd:'Zehazteke',
       more:'Gainerako xehetasunak hemen jarriko ditugu.', days:n=>`${n} egun falta dira.`, tomorrow:'Bihar da!', today:'Gaur da!',
       q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', name:'Zure izen-abizenak', att:'Etorrera',
-      yes:'Bai, joango naiz!', no:'Ezin naiz joan', who:'Norekin etorriko zara?', solo:'Bakarrik noa', pareja:'Nire bikotearekin', grupo:'Beste batzuekin',
-      add:'+ Beste pertsona bat gehitu', acomp:'Norbaitekin noa', addKid:'+ Haur bat gehitu', personN:i=>`${i}. pertsona`, namePh:'Izen-abizenak', eNone:'Gehitu gutxienez pertsona bat edo hautatu «Bakarrik noa».', menuMe:'Zure menua', normal:'Arrunta', veg:'Begetarianoa', kidMenu:'Haurrena', menuOf:i=>`${i}. pertsonaren menua`, partner:'Zure bikotearen izena', person:i=>`${i}. pertsonaren izena`, remove:i=>`${i}. pertsona kendu`,
+      yes:'Bai joango naz', no:'Ezin naz joan', who:'Norekin etorriko zara?', solo:'Bakarrik noa', pareja:'Nire bikotearekin', grupo:'Beste batzuekin',
+      add:'+ Beste pertsona bat gehitu', acomp:'Norbaitegaz noa', addKid:'+ Haur bat gehitu', personN:i=>`${i}. pertsona`, namePh:'Izen-abizenak', eNone:'Gehitu gutxienez pertsona bat edo hautatu «Bakarrik noa».', menuMe:'Zure menua', normal:'Arrunta', veg:'Begetarianoa', kidMenu:'Haurrena', menuOf:i=>`${i}. pertsonaren menua`, partner:'Zure bikotearen izena', person:i=>`${i}. pertsonaren izena`, remove:i=>`${i}. pertsona kendu`,
       al:'Alergiak edo intolerantziak (aukerakoa)', alPh:'Zureak edo zurekin datorrenarenak', ms:'Mezuren bat utzi nahi diguzu? (aukerakoa)',
       send:'Erantzuna bidali', sending:'Bidaltzen…',
       eName:'Idatzi zure izena, mesedez.', eAtt:'Esan iezaguzu etorriko zaren ala ez.', eWho:'Esan iezaguzu norekin etorriko zaren.', eComp:'Norbaiten izena falta da.',
@@ -221,8 +220,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
   };
 
   const $ = i => document.getElementById(i);
-  let saved = ''; try { saved = localStorage.getItem('lang') || ''; } catch (x) {}
-  const defLang = T[saved] ? saved : (/^eu/i.test(navigator.language || '') ? 'eu' : 'es');
+  let saved = ''; try { saved = localStorage.getItem('nora-jon-lang') || ''; } catch (x) {}
+  const defLang = T[saved] ? saved : 'eu';
   const blank = () => ({nm:'', att:'', w:'', menu:'normal', comp:[], al:'', ms:'', sent:false, lang:defLang});
   let S = blank();
   const t = k => T[S.lang][k];
@@ -308,7 +307,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
     document.querySelector('.lang').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       S.lang = b.dataset.l;
-      try { localStorage.setItem('lang', S.lang); } catch (x) {}
+      try { localStorage.setItem('nora-jon-lang', S.lang); } catch (x) {}
       $('err').textContent = '';
       applyLang(); renderComp(); render();
     });
