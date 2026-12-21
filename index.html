@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nora y Jon · 6 de marzo de 2027</title>
+<meta name="claude:search" content="Web de boda de Nora y Jon, en euskera y castellano, con aspecto de carta centrada en blanco roto y un ramo de novia con rosas blancas, flores granates y eucalipto arriba. Incluye una foto de la pareja tipo polaroid, la fecha y un formulario para confirmar asistencia, con quién se viene y el menú de cada persona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:wght@400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#ebe4d6,#121310);--paper:light-dark(#faf7f0,#1e1f1b);--ink:light-dark(#2d2b26,#ebe6dc);--soft:light-dark(#7a7466,#a9a394);--green:light-dark(#6b2737,#d9a3ad);--l1:light-dark(#6f8862,#62775a);--l2:light-dark(#93a79a,#4f6253);--l3:light-dark(#4f6a45,#7c9670);--l4:light-dark(#b9c6ab,#3d4a39);--stem:light-dark(#6f7f63,#6c7a62);--line:light-dark(#dcd3c3,#3b3b34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+.sheet{position:relative;max-width:560px;margin:0 auto;background:var(--paper);text-align:center;padding:0 24px 8px;overflow:hidden}
+@media(min-width:600px){body{background:var(--desk)}.sheet{margin:32px auto;padding:0 48px 8px;box-shadow:0 1px 2px rgba(60,50,30,.08),0 12px 40px rgba(60,50,30,.12)}}
+.ramo img{display:block;width:min(82%,400px);height:auto;margin:20px auto 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="sheet">
+<div class="ramo"><img src="ramo.webp" width="687" height="655" alt=""></div>
+
+<style>
+.lang{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;margin:4px 0 0}
+.lang button{font:inherit;font-size:15px;border:0;background:none;color:var(--soft);padding:6px 14px;border-radius:999px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.lang button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.date{color:var(--soft);font-style:italic;margin:22px 0 10px;font-size:16px}
+h1{font-size:clamp(46px,13vw,66px)}
+.lead{margin:20px auto 0;max-width:30em}
+.lead p{margin:0 0 10px}
+.pol{position:relative;max-width:340px;margin:30px auto 6px;background:#fff;padding:10px 10px 34px;box-shadow:0 2px 6px rgba(0,0,0,.12),0 12px 28px rgba(0,0,0,.12);transform:rotate(-2deg)}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:100px;height:24px;transform:translateX(-50%) rotate(3deg);background:rgba(222,212,184,.7)}
+.pol img{display:block;width:100%;height:auto}
+.pol figcaption{font-family:"La Belle Aurore",cursive;font-size:20px;color:#3b3a33;margin-top:6px}
+.info{margin:30px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:14px}
+.info dt{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:20px;color:var(--green);line-height:1.2}
+.info dd{margin:0}
+.small{font-size:15px;color:var(--soft);margin:12px 0 0}
+</style>
+<div class="lang" role="group" aria-label="Hizkuntza / Idioma"><button type="button" data-l="eu" aria-pressed="false">Euskara</button><button type="button" data-l="es" aria-pressed="true">Castellano</button></div>
+<p class="date" data-t="dateLine">Diciembre de 2026</p>
+<h1 data-t="sign">Nora y Jon</h1>
+<div class="lead">
+<p data-t="hello">Queridos amigos y familia:</p>
+<p data-t="p1">Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.</p>
+</div>
+<figure class="pol"><img src="foto.jpg" width="1000" height="803" data-talt="alt" alt="Nora y Jon sonriendo; ella sujeta una tarjeta de invitación de su boda"></figure>
+<dl class="info">
+<div><dt data-t="dFecha">Fecha</dt><dd data-t="fecha">Sábado, 6 de marzo de 2027</dd></div>
+<div><dt data-t="dLugar">Lugar</dt><dd data-t="tbd">Por confirmar</dd></div>
+<div><dt data-t="dHora">Hora</dt><dd data-t="tbd">Por confirmar</dd></div>
+</dl>
+<p class="small"><span data-t="more">Iremos añadiendo aquí el resto de detalles.</span> <span id="cd"></span></p>
+
+<style>
+.rsvp{margin-top:48px}
+.rsvp h2{font-size:42px}
+.rsvp .sub{margin:6px 0 20px}
+label,.lab{display:block;font-weight:500;margin:24px 0 8px}
+input[type=text],textarea,select{font:inherit;font-size:17px;color:var(--ink)}
+input[type=text],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--soft);border-radius:0;padding:8px 2px;min-height:44px;text-align:center}
+textarea{resize:vertical;border:1px solid var(--line);padding:10px 12px;text-align:start}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.8}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.opt{font:inherit;font-size:18px;padding:12px 6px;border:1px solid var(--green);background:transparent;color:var(--green);cursor:pointer;min-height:56px}
+.opt[aria-pressed=true]{background:var(--green);color:var(--paper)}
+#no{border-color:var(--soft);color:var(--soft)}
+#no[aria-pressed=true]{background:var(--soft);color:var(--paper)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill{font:inherit;font-size:16px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.pill[aria-pressed=true]{border-color:var(--green);background:var(--green);color:var(--paper)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 2px;min-height:46px;cursor:pointer}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.person{margin-top:16px;padding:10px 14px 14px;border:1px solid var(--line);border-radius:14px;text-align:start}
+.person .ph{display:flex;align-items:center;justify-content:space-between;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:19px;color:var(--green)}
+.person input[type=text]{text-align:start;margin:0 0 12px}
+.adds{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:6px}
+.x{font:inherit;width:44px;height:44px;border:0;background:none;color:var(--soft);cursor:pointer;font-size:22px}
+.link{font:inherit;font-style:italic;background:none;border:0;color:var(--green);padding:10px 0;cursor:pointer;min-height:44px}
+.err{color:#a3402f;min-height:1em;margin:18px 0 0}
+.send{width:100%;font:inherit;font-size:19px;margin-top:10px;padding:14px;border:0;background:var(--ink);color:var(--paper);cursor:pointer;min-height:54px}
+.send:disabled{opacity:.6}
+.thx{padding:8px 0}
+.thx h3{font-size:36px;margin:0 0 8px}
+.thx p{margin:0 0 6px}
+.thx .pv{font-size:14px;color:var(--soft);margin-top:16px}
+.sign{margin:52px 0 40px}
+.sign p{margin:0}
+.sign .rosa{display:block;width:64px;height:auto;margin:14px auto 0}
+.sign .n{font-family:"La Belle Aurore",cursive;font-size:36px;line-height:1.3;color:var(--green);margin-top:2px}
+</style>
+<section class="rsvp" id="rsvp">
+<h2 data-t="q">¿Vienes?</h2>
+<p class="sub" data-t="sub">Cuéntanos si podrás estar.</p>
+<form id="f" novalidate>
+<label for="nm" data-t="name">Tu nombre y apellidos</label>
+<input type="text" id="nm" autocomplete="name">
+<input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div class="choice" role="group" id="attg" aria-label="Asistencia">
+<button type="button" class="opt" id="yes" aria-pressed="false" data-t="yes">¡Sí, iré!</button>
+<button type="button" class="opt" id="no" aria-pressed="false" data-t="no">No puedo ir</button>
+</div>
+<div id="siB" hidden>
+<p class="lab" data-t="menuMe">Tu menú</p>
+<div class="seg" id="mymenu" role="group">
+<button type="button" data-m="normal" aria-pressed="true" data-t="normal">Normal</button>
+<button type="button" data-m="vegetariano" aria-pressed="false" data-t="veg">Vegetariano</button>
+<button type="button" data-m="infantil" aria-pressed="false" data-t="kidMenu">Infantil</button>
+</div>
+<p class="lab" data-t="who">¿Con quién vienes?</p>
+<div class="pills" id="pills">
+<button type="button" class="pill" data-w="solo" aria-pressed="false" data-t="solo">Voy solo/a</button>
+<button type="button" class="pill" data-w="acomp" aria-pressed="false" data-t="acomp">Voy acompañado/a</button>
+</div>
+<div id="comp"></div>
+<div class="adds" id="adds" hidden>
+<button type="button" class="link" id="add" data-t="add">+ Añadir otra persona</button>
+<button type="button" class="link" id="addKid" data-t="addKid">+ Añadir un niño/a</button>
+</div>
+<label for="al" data-t="al">Alergias o intolerancias (opcional)</label>
+<textarea id="al" rows="2" data-tp="alPh" placeholder="Tuyas o de quien venga contigo"></textarea>
+</div>
+<div id="noB" hidden>
+<label for="ms" data-t="ms">¿Quieres dejarnos un mensaje? (opcional)</label>
+<textarea id="ms" rows="3"></textarea>
+</div>
+<p class="err" id="err" role="alert"></p>
+<button class="send" id="send" type="submit" hidden data-t="send">Enviar respuesta</button>
+</form>
+<div class="thx" id="thx" hidden>
+<h3 id="tt"></h3>
+<p id="tp"></p>
+<button type="button" class="link" id="edit" data-t="edit">Cambiar mi respuesta</button>
+<p class="pv" id="pv" hidden data-t="pv">Vista previa: esta respuesta todavía no se guarda en ningún sitio.</p>
+</div>
+</section>
+
+<div class="sign">
+<p data-t="hug">Un abrazo,</p>
+<p class="n" data-t="sign">Nora y Jon</p>
+<img class="rosa" src="rosa.webp" width="129" height="123" alt="">
+</div>
+</main>
+
+<script>
+{
+  // Pega aquí la URL de la aplicación web de Apps Script (acaba en /exec)
+  const ENDPOINT = '';
+
+  const T = {
+    es: {
+      doc:'Nora y Jon · 6 de marzo de 2027', dateLine:'Diciembre de 2026', sign:'Nora y Jon', hello:'Queridos amigos y familia:',
+      p1:'Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.',
+      dFecha:'Fecha', dLugar:'Lugar', dHora:'Hora', fecha:'Sábado, 6 de marzo de 2027', tbd:'Por confirmar',
+      more:'Iremos añadiendo aquí el resto de detalles.', days:n=>`Faltan ${n} días.`, tomorrow:'¡Es mañana!', today:'¡Es hoy!',
+      q:'¿Vienes?', sub:'Cuéntanos si podrás estar.', name:'Tu nombre y apellidos', att:'Asistencia',
+      yes:'¡Sí, iré!', no:'No puedo ir', who:'¿Con quién vienes?', solo:'Voy solo/a', pareja:'Con mi pareja', grupo:'Con más personas',
+      add:'+ Añadir otra persona', acomp:'Voy acompañado/a', addKid:'+ Añadir un niño/a', personN:i=>`Persona ${i}`, namePh:'Nombre y apellido', eNone:'Añade al menos a una persona o marca «Voy solo/a».', menuMe:'Tu menú', normal:'Normal', veg:'Vegetariano', kidMenu:'Infantil', menuOf:i=>`Menú de la persona ${i}`, partner:'Nombre de tu pareja', person:i=>`Nombre de la persona ${i}`, remove:i=>`Quitar persona ${i}`,
+      al:'Alergias o intolerancias (opcional)', alPh:'Tuyas o de quien venga contigo', ms:'¿Quieres dejarnos un mensaje? (opcional)',
+      send:'Enviar respuesta', sending:'Enviando…',
+      eName:'Escribe tu nombre, porfa.', eAtt:'Dinos si vienes o no.', eWho:'Dinos con quién vienes.', eComp:'Falta el nombre de alguna persona.',
+      eSend:'No se ha podido enviar. Prueba otra vez en un momento.',
+      okYes:n=>`¡Gracias, ${n}!!`, okNo:n=>`Gracias por avisar, ${n}`, seeOne:'¡Nos vemos el 6 de marzo!', seeMany:k=>'¡Nos vemos el 6 de marzo!',
+      miss:'Te echaremos de menos.', edit:'Cambiar mi respuesta', pv:'Vista previa: esta respuesta todavía no se guarda en ningún sitio.', hug:'Un abrazo,', cap:'Ensayando para el gran día', alt:'Nora y Jon sonriendo; ella sujeta una tarjeta de invitación de su boda'
+    },
+    eu: {
+      doc:'Nora eta Jon · 2027ko martxoaren 6a', dateLine:'2026ko abendua', sign:'Nora eta Jon', hello:'Lagun eta senide maiteok:',
+      p1:'2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dugu.',
+      dFecha:'Data', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, larunbata', tbd:'Zehazteke',
+      more:'Gainerako xehetasunak hemen jarriko ditugu.', days:n=>`${n} egun falta dira.`, tomorrow:'Bihar da!', today:'Gaur da!',
+      q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', name:'Zure izen-abizenak', att:'Etorrera',
+      yes:'Bai, joango naiz!', no:'Ezin naiz joan', who:'Norekin etorriko zara?', solo:'Bakarrik noa', pareja:'Nire bikotearekin', grupo:'Beste batzuekin',
+      add:'+ Beste pertsona bat gehitu', acomp:'Norbaitekin noa', addKid:'+ Haur bat gehitu', personN:i=>`${i}. pertsona`, namePh:'Izen-abizenak', eNone:'Gehitu gutxienez pertsona bat edo hautatu «Bakarrik noa».', menuMe:'Zure menua', normal:'Arrunta', veg:'Begetarianoa', kidMenu:'Haurrena', menuOf:i=>`${i}. pertsonaren menua`, partner:'Zure bikotearen izena', person:i=>`${i}. pertsonaren izena`, remove:i=>`${i}. pertsona kendu`,
+      al:'Alergiak edo intolerantziak (aukerakoa)', alPh:'Zureak edo zurekin datorrenarenak', ms:'Mezuren bat utzi nahi diguzu? (aukerakoa)',
+      send:'Erantzuna bidali', sending:'Bidaltzen…',
+      eName:'Idatzi zure izena, mesedez.', eAtt:'Esan iezaguzu etorriko zaren ala ez.', eWho:'Esan iezaguzu norekin etorriko zaren.', eComp:'Norbaiten izena falta da.',
+      eSend:'Ezin izan da bidali. Saiatu berriro geroxeago.',
+      okYes:n=>`Eskerrik asko, ${n}!!`, okNo:n=>`Eskerrik asko abisatzeagatik, ${n}`, seeOne:'Martxoaren 6an ikusiko gara!', seeMany:k=>'Martxoaren 6an ikusiko gara!',
+      miss:'Faltan botako zaitugu.', edit:'Nire erantzuna aldatu', pv:'Aurrebista: erantzun hau oraindik ez da inon gordetzen.', hug:'Besarkada bat,', cap:'Egun handirako entseatzen', alt:'Nora eta Jon irribarrez; Norak ezkontzako gonbidapen-txartel bat dauka eskuan'
+    }
+  };
+
+  const $ = i => document.getElementById(i);
+  let saved = ''; try { saved = localStorage.getItem('lang') || ''; } catch (x) {}
+  const defLang = T[saved] ? saved : (/^eu/i.test(navigator.language || '') ? 'eu' : 'es');
+  const blank = () => ({nm:'', att:'', w:'', menu:'normal', comp:[], al:'', ms:'', sent:false, lang:defLang});
+  let S = blank();
+  const t = k => T[S.lang][k];
+
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((new Date(2027, 2, 6) - today) / 864e5);
+
+  function applyLang() {
+    document.documentElement.lang = S.lang;
+    document.title = t('doc');
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+    document.querySelectorAll('[data-tp]').forEach(e => { e.placeholder = t(e.dataset.tp); });
+    document.querySelectorAll('[data-talt]').forEach(e => { e.alt = t(e.dataset.talt); });
+    $('attg').setAttribute('aria-label', t('att'));
+    $('cd').textContent = days > 1 ? t('days')(days) : days === 1 ? t('tomorrow') : days === 0 ? t('today') : '';
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === S.lang));
+  }
+
+  const MK = {normal:'normal', vegetariano:'veg', infantil:'kidMenu'};
+  function renderComp() {
+    $('comp').innerHTML = S.comp.map((c, i) => `<div class="person">
+      <div class="ph"><span>${t('personN')(i + 2)}</span><button type="button" class="x" data-r="${i}" aria-label="${t('remove')(i + 2)}">×</button></div>
+      <input type="text" id="c${i}" data-i="${i}" aria-label="${t('personN')(i + 2)}" placeholder="${t('namePh')}">
+      <div class="seg" role="group" aria-label="${t('menuOf')(i + 2)}">${Object.keys(MK).map(m => `<button type="button" data-ci="${i}" data-mv="${m}" aria-pressed="${(c.m || 'normal') === m}">${t(MK[m])}</button>`).join('')}</div>
+    </div>`).join('');
+    S.comp.forEach((c, i) => { $('c' + i).value = c.n; });
+    $('adds').hidden = S.w !== 'acomp';
+  }
+
+  function render() {
+    if (document.activeElement !== $('nm')) $('nm').value = S.nm;
+    if (document.activeElement !== $('al')) $('al').value = S.al;
+    if (document.activeElement !== $('ms')) $('ms').value = S.ms;
+    $('yes').setAttribute('aria-pressed', S.att === 'si');
+    $('no').setAttribute('aria-pressed', S.att === 'no');
+    $('siB').hidden = S.att !== 'si';
+    $('noB').hidden = S.att !== 'no';
+    $('send').hidden = !S.att;
+    document.querySelectorAll('#pills .pill').forEach(p => p.setAttribute('aria-pressed', p.dataset.w === S.w));
+    document.querySelectorAll('#mymenu button').forEach(p => p.setAttribute('aria-pressed', p.dataset.m === S.menu));
+    $('f').hidden = S.sent;
+    $('thx').hidden = !S.sent;
+    if (S.sent) {
+      const first = S.nm.trim().split(/\s+/)[0] || '';
+      $('tt').textContent = S.att === 'si' ? t('okYes')(first) : t('okNo')(first);
+      $('tp').textContent = S.att === 'si' ? (S.comp.length ? t('seeMany')(S.comp.length + 1) : t('seeOne')) : t('miss');
+      $('pv').hidden = !!ENDPOINT;
+    }
+  }
+
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';
+    document.body.appendChild(cv);
+    const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const x = cv.getContext('2d'); x.scale(dpr, dpr);
+    const cols = ['#6b2737', '#a33a4a', '#e9b8bd', '#93a79a', '#c9a24a', '#b7c4b0', '#d98f9a'];
+    const P = Array.from({length: 180}, (_, i) => {
+      const side = i % 2 ? 1 : -1;
+      return {x: W / 2 + side * W * .42, y: H + 10, vx: -side * (3 + Math.random() * 7), vy: -(11 + Math.random() * 9),
+        w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+        c: cols[Math.random() * cols.length | 0], t: Math.random() * 6.28};
+    });
+    const t0 = performance.now(), D = 6000;
+    const f = now => {
+      const el = now - t0; x.clearRect(0, 0, W, H);
+      for (const p of P) {
+        p.vy += .22; p.vx *= .985; if (p.vy > 2.4) p.vy = 2.4;
+        p.x += p.vx + Math.sin(p.t += .08) * .8; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.t));
+        x.globalAlpha = Math.max(0, 1 - Math.max(0, el - D * .8) / (D * .2));
+        x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+      }
+      if (el < D) requestAnimationFrame(f); else cv.remove();
+    };
+    requestAnimationFrame(f);
+  }
+
+  function bind() {
+    document.querySelector('.lang').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.lang = b.dataset.l;
+      try { localStorage.setItem('lang', S.lang); } catch (x) {}
+      $('err').textContent = '';
+      applyLang(); renderComp(); render();
+    });
+    $('nm').addEventListener('input', e => { S.nm = e.target.value; });
+    $('al').addEventListener('input', e => { S.al = e.target.value; });
+    $('ms').addEventListener('input', e => { S.ms = e.target.value; });
+    $('yes').addEventListener('click', () => { S.att = 'si'; $('err').textContent = ''; render(); });
+    $('no').addEventListener('click', () => { S.att = 'no'; $('err').textContent = ''; render(); });
+    $('mymenu').addEventListener('click', e => {
+      const p = e.target.closest('button'); if (!p) return;
+      S.menu = p.dataset.m; render();
+    });
+    $('pills').addEventListener('click', e => {
+      const p = e.target.closest('.pill'); if (!p) return;
+      S.w = p.dataset.w;
+      if (S.w === 'solo') S.comp = [];
+      else if (!S.comp.length) S.comp = [{n:'', m:'normal'}];
+      renderComp(); render();
+    });
+    $('comp').addEventListener('input', e => {
+      const el = e.target;
+      if (el.dataset.i != null) S.comp[+el.dataset.i].n = el.value;
+    });
+    $('comp').addEventListener('click', e => {
+      const mv = e.target.closest('[data-mv]');
+      if (mv) {
+        S.comp[+mv.dataset.ci].m = mv.dataset.mv;
+        mv.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === mv));
+        return;
+      }
+      const r = e.target.closest('[data-r]'); if (!r) return;
+      S.comp.splice(+r.dataset.r, 1);
+      if (!S.comp.length) S.w = 'solo';
+      renderComp(); render();
+    });
+    const addPerson = m => { S.comp.push({n:'', m}); renderComp(); $('c' + (S.comp.length - 1)).focus(); };
+    $('add').addEventListener('click', () => addPerson('normal'));
+    $('addKid').addEventListener('click', () => addPerson('infantil'));
+    $('edit').addEventListener('click', () => { S.sent = false; render(); });
+    $('f').addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = k => { $('err').textContent = k ? t(k) : ''; };
+      if (!S.nm.trim()) return err('eName');
+      if (!S.att) return err('eAtt');
+      if (S.att === 'si' && !S.w) return err('eWho');
+      if (S.att === 'si' && S.w === 'acomp' && !S.comp.length) return err('eNone');
+      if (S.att === 'si' && S.comp.some(c => !c.n.trim())) return err('eComp');
+      err('');
+      const si = S.att === 'si';
+      const ppl = si ? [{n:S.nm.trim(), m:S.menu}, ...S.comp.map(c => ({n:c.n.trim(), m:c.m || 'normal'}))] : [];
+      const cnt = m => ppl.filter(x => x.m === m).length;
+      const payload = {
+        fecha: new Date().toLocaleString('es-ES'),
+        nombre: S.nm.trim(),
+        asistencia: si ? 'Sí' : 'No',
+        su_menu: si ? S.menu : '',
+        con: si ? ({solo:'Solo/a', acomp:'Acompañado/a'})[S.w] : '',
+        acompanantes: si ? S.comp.map(c => `${c.n.trim()} (${c.m || 'normal'})`).join(', ') : '',
+        total: ppl.length,
+        adultos: ppl.length - cnt('infantil'),
+        ninos: cnt('infantil'),
+        normal: cnt('normal'),
+        vegetariano: cnt('vegetariano'),
+        infantil: cnt('infantil'),
+        alergias: si ? S.al.trim() : '',
+        mensaje: si ? '' : S.ms.trim(),
+        web: $('web').value
+      };
+      if (ENDPOINT) {
+        $('send').disabled = true; $('send').textContent = t('sending');
+        try {
+          await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: JSON.stringify(payload)});
+        } catch (x) {
+          $('send').disabled = false; $('send').textContent = t('send');
+          return err('eSend');
+        }
+        $('send').disabled = false; $('send').textContent = t('send');
+      }
+      S.sent = true; render();
+      $('rsvp').scrollIntoView({behavior: 'smooth', block: 'start'});
+      if (si) confetti();
+    });
+  }
+
+  function start(d) {
+    if (d && typeof d.att === 'string') S = {...blank(), ...d};
+    if (!T[S.lang]) S.lang = defLang;
+    if (!S.menu) S.menu = 'normal';
+    if (S.w === 'pareja' || S.w === 'grupo') S.w = 'acomp';
+    S.comp = S.comp.map(c => ({n: c.n || '', m: c.m || (c.k ? 'infantil' : 'normal')}));
+    bind(); applyLang(); renderComp(); render();
+    window.claude?.hot?.snapshot?.(() => S);
+  }
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
