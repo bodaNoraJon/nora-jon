@@ -60,6 +60,24 @@ h1{font-size:clamp(47px,12vw,66px);margin-top:17px;color:var(--green);letter-spa
 .info{margin:28px 0 0;padding:19px 0 12px;border-top:1px solid var(--line);display:grid;gap:14px}
 .info dt{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:20px;color:var(--green);line-height:1.2}
 .info dd{margin:0}
+.info .party-line{margin-top:5px;font-style:italic;color:var(--soft)}
+.disco-button{display:inline-flex;flex-direction:column;align-items:center;gap:3px;margin:6px auto 0;padding:4px 12px;min-height:44px;background:transparent;border:0;color:var(--soft);font:inherit;cursor:pointer;touch-action:manipulation}
+.disco-button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
+.disco-hint{font-size:14px;line-height:1.2}
+.disco-scene{position:relative;width:104px;height:53px;display:grid;place-items:end center;padding-bottom:3px}
+.disco-orb{display:block;width:40px;height:40px;border-radius:50%;position:relative;transform-origin:50% -11px;border:1px solid #a79f95;box-shadow:inset -3px -4px 7px #716a6655,0 2px 6px #756b6022;
+background-image:radial-gradient(circle at 31% 25%,#fffef9c9,transparent 35%),repeating-linear-gradient(90deg,transparent 0 6px,#fffaf658 6px 7px),repeating-linear-gradient(0deg,transparent 0 6px,#fffaf68c 6px 7px),linear-gradient(135deg,#f3eee4 0%,#a7ada8 28%,#e0dacf 45%,#8d9297 61%,#e7d2cb 80%,#aba79f 100%)}
+.disco-orb::before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:12px;background:#a7a194}
+.disco-spark{position:absolute;color:#a78a61;font-size:15px;line-height:1;opacity:.65}
+.disco-spark.one{left:16px;top:15px}.disco-spark.two{right:13px;top:5px;font-size:17px}.disco-spark.three{right:11px;bottom:7px;font-size:11px}
+.disco-button.dancing .disco-orb{animation:disco-dance .62s cubic-bezier(.45,.05,.55,.95) 5;filter:brightness(1.13) saturate(1.2)}
+.disco-button.dancing .disco-spark{animation:disco-twinkle .62s ease-in-out 5;color:#b982aa}
+.disco-button.dancing .disco-spark.two{animation-delay:.15s;color:#d1a353}
+.disco-button.dancing .disco-spark.three{animation-delay:.28s;color:#8aa28a}
+@keyframes disco-dance{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-17deg) scale(1.06)}75%{transform:rotate(17deg) scale(1.06)}}
+@keyframes disco-twinkle{0%,100%{transform:scale(.7);opacity:.4}50%{transform:scale(1.5) rotate(25deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.disco-button.dancing .disco-orb{filter:brightness(1.25)}.disco-button.dancing .disco-spark{opacity:1}}
+
 .place-link{color:inherit;text-decoration:underline;text-decoration-color:#9c806d;text-decoration-thickness:1px;text-underline-offset:4px;padding-block:5px}
 .place-link:hover{color:var(--green)}
 .place-link:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
@@ -77,8 +95,13 @@ h1{font-size:clamp(47px,12vw,66px);margin-top:17px;color:var(--green);letter-spa
 </div>
 <dl class="info">
 <div><dt data-t="dFecha">Data</dt><dd data-t="fecha">2027ko martxoaren 6a, zapatua</dd></div>
-<div><dt data-t="dCere">Zeremonia</dt><dd><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Parroquia%20de%20Santa%20Mar%C3%ADa%20de%20Getxo%2C%20Andra%20Mari%2C%20Maidagan%2C%20Getxo%2C%20Bizkaia%2C%20Espa%C3%B1a" target="_blank" rel="noopener noreferrer" data-t="church">Andra Mari Eliza</a> · 12:00</dd></div>
-<div><dt data-t="dCele">Ospakizuna</dt><dd><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Torre%20Loizaga%2C%20Barrio%20Concejuelo%2C%20Galdames%2C%20Bizkaia%2C%20Espa%C3%B1a" target="_blank" rel="noopener noreferrer">Torre Loizaga</a></dd></div>
+<div><dt data-t="dCere">Zeremonia</dt><dd><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Parroquia%20de%20Santa%20Mar%C3%ADa%20de%20Getxo%2C%20Andra%20Mari%2C%20Maidagan%2C%20Getxo%2C%20Bizkaia%2C%20Espa%C3%B1a" target="_blank" rel="noopener noreferrer" data-t="church">Andra Mari Eliza</a> · 13:00</dd></div>
+<div><dt data-t="dCele">Ospakizuna</dt><dd><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Torre%20Loizaga%2C%20Barrio%20Concejuelo%2C%20Galdames%2C%20Bizkaia%2C%20Espa%C3%B1a" target="_blank" rel="noopener noreferrer">Torre Loizaga</a></dd>
+<dd class="party-line" data-t="party">Bazkaria eta, ondoren, festa</dd>
+<dd><button type="button" class="disco-button" id="discoButton">
+<span class="disco-scene" aria-hidden="true"><span class="disco-orb"></span><span class="disco-spark one">✦</span><span class="disco-spark two">✧</span><span class="disco-spark three">✦</span></span>
+<span class="disco-hint" data-t="discoHint">Ukitu disko-bola!</span>
+</button></dd></div>
 
 </dl>
 <div class="mapa"><img src="planning.png" width="1536" height="1024" data-talt="mapAlt" alt="Mapa: Andra Mari elizatik Loizaga dorrera autobusez."></div>
@@ -218,7 +241,7 @@ body:has(.thx[open]){overflow:hidden}
     es: {
       doc:'Nora y Jon · 6 de marzo de 2027', dateLine:'Diciembre de 2026', sign:'Nora y Jon', hello:'Queridos amigos y familia:',
       p1:'Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.',
-      dFecha:'Fecha', dCere:'Ceremonia', dCele:'Celebración', church:'Iglesia de Andra Mari Eliza', transport:'Autobuses de vuelta: 23:00 y 01:00', mapAlt:'Mapa: de la Iglesia de Andra Mari Eliza a Torre Loizaga en autobús.', dLugar:'Lugar', dHora:'Hora', fecha:'Sábado, 6 de marzo de 2027', tbd:'Por confirmar',
+      dFecha:'Fecha', dCere:'Ceremonia', dCele:'Celebración', party:'Comida y, después, fiesta', discoHint:'¡Toca la bola de discoteca!', church:'Iglesia de Andra Mari Eliza', transport:'Autobuses de vuelta: 23:00 y 01:00', mapAlt:'Mapa: de la Iglesia de Andra Mari Eliza a Torre Loizaga en autobús.', dLugar:'Lugar', dHora:'Hora', fecha:'Sábado, 6 de marzo de 2027', tbd:'Por confirmar',
       more:'Iremos añadiendo aquí el resto de detalles.', days:n=>`Faltan ${n} días.`, tomorrow:'¡Es mañana!', today:'¡Es hoy!',
       q:'¿Vienes?', sub:'Cuéntanos si podrás estar.', name:'Tu nombre y apellidos', att:'Asistencia',
       yes:'¡Sí, iré!', no:'No puedo ir', busQ:'¿Necesitas autobús para llegar a la iglesia?', busYes:'Sí', busNo:'No', busOrigin:'¿Desde dónde?', busNote:'Si marcas que necesitas autobús, contaremos una plaza para ti y para cada persona que venga contigo. Si no vais todos en autobús, por favor, avisa a Nora o a Jon.', eBus:'Dinos si necesitas autobús para llegar a la iglesia.', eOrigin:'Selecciona desde dónde necesitas el autobús.', who:'¿Con quién vienes?', solo:'Voy solo/a', pareja:'Con mi pareja', grupo:'Con más personas',
@@ -233,7 +256,7 @@ body:has(.thx[open]){overflow:hidden}
     eu: {
       doc:'Nora eta Jon · 2027ko martxoaren 6a', dateLine:'2026ko abendua', sign:'Nora eta Jon', hello:'Lagun eta senide maiteok:',
       p1:'2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dogu.',
-      dFecha:'Data', dCere:'Zeremonia', dCele:'Ospakizuna', church:'Andra Mari Eliza', transport:'Itzulerako autobusak: 23:00 eta 01:00', mapAlt:'Mapa: Andra Mari elizatik Loizaga dorrera autobusez.', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, zapatua', tbd:'Zehazteke',
+      dFecha:'Data', dCere:'Zeremonia', dCele:'Ospakizuna', party:'Bazkaria eta, ondoren, festa', discoHint:'Ukitu disko-bola!', church:'Andra Mari Eliza', transport:'Itzulerako autobusak: 23:00 eta 01:00', mapAlt:'Mapa: Andra Mari elizatik Loizaga dorrera autobusez.', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, zapatua', tbd:'Zehazteke',
       more:'Gainerako xehetasunak hemen jarriko ditugu.', days:n=>`${n} egun falta dira.`, tomorrow:'Bihar da!', today:'Gaur da!',
       q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', name:'Zure izen-abizenak', att:'Etorrera',
       yes:'Bai joango naz', no:'Ezin naz joan', busQ:'Autobusik behar dozu Elizara heltzeko?', busYes:'Bai', busNo:'Ez', busOrigin:'Nondik?', busNote:'Autobusa behar dozula markatzen badozu, zuretzat eta zurekin datozen guztientzat lekua gordeko dogu. Guztiok autobusez joango ez bazarie, mesedez, abisatu Norari edo Joni.', eBus:'Esan iezaguzu elizara heltzeko autobusik behar dozun.', eOrigin:'Aukeratu nondik behar dozun autobusa.', who:'Norekin etorriko zara?', solo:'Bakarrik noa', pareja:'Nire bikotearekin', grupo:'Beste batzuekin',
@@ -338,6 +361,15 @@ body:has(.thx[open]){overflow:hidden}
   }
 
   function bind() {
+    let discoTimer;
+    $('discoButton').addEventListener('click', () => {
+      const button = $('discoButton');
+      clearTimeout(discoTimer);
+      button.classList.remove('dancing');
+      void button.offsetWidth;
+      button.classList.add('dancing');
+      discoTimer = setTimeout(() => button.classList.remove('dancing'), 3400);
+    });
     document.querySelector('.lang').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       S.lang = b.dataset.l;
