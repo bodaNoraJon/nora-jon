@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Nora y Jon · 6 de marzo de 2027</title>
-<meta name="claude:search" content="Web de boda de Nora y Jon, en euskera y castellano, con aspecto de carta centrada en blanco roto y un ramo de novia con rosas blancas, flores granates y eucalipto arriba. Incluye una foto de la pareja tipo polaroid, la fecha y un formulario para confirmar asistencia, con quién se viene y el menú de cada persona.">
+<meta name="claude:search" content="Web de boda de Nora y Jon, en euskera y castellano, con aspecto de carta centrada en blanco roto. Arriba, una foto de la pareja tipo polaroid; abajo, un mapa en acuarela de la parroquia a Torre Loizaga con los autobuses. Incluye un formulario para confirmar asistencia, acompañantes y menú de cada persona.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:wght@400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet">
 <style>
@@ -16,13 +16,18 @@ body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "EB Garamon
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
 .sheet{position:relative;max-width:560px;margin:0 auto;background:var(--paper);text-align:center;padding:0 24px 8px;overflow:hidden}
 @media(min-width:600px){body{background:var(--desk)}.sheet{margin:32px auto;padding:0 48px 8px;box-shadow:0 1px 2px rgba(60,50,30,.08),0 12px 40px rgba(60,50,30,.12)}}
-.ramo img{display:block;width:min(82%,400px);height:auto;margin:20px auto 4px}
+
+.sheet>*{position:relative;z-index:1}
+.mapa{margin:-10px -24px 0;pointer-events:none}
+.mapa img{display:block;width:100%;height:auto}
+:root:not([data-theme=dark]) .mapa img{mix-blend-mode:multiply}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mapa img{mix-blend-mode:normal}}
+@media(min-width:600px){.mapa{margin:-10px -48px 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="sheet">
-<div class="ramo"><img src="ramo.webp" width="687" height="655" alt=""></div>
 
 <style>
 .lang{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;margin:4px 0 0}
@@ -30,11 +35,10 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-hei
 .lang button[aria-pressed=true]{background:var(--green);color:var(--paper)}
 .lang button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .date{color:var(--soft);font-style:italic;margin:22px 0 10px;font-size:16px}
-h1{font-size:clamp(46px,13vw,66px)}
+h1{font-size:clamp(46px,13vw,66px);margin-top:22px}
 .lead{margin:20px auto 0;max-width:30em}
 .lead p{margin:0 0 10px}
-.pol{position:relative;max-width:340px;margin:30px auto 6px;background:#fff;padding:10px 10px 34px;box-shadow:0 2px 6px rgba(0,0,0,.12),0 12px 28px rgba(0,0,0,.12);transform:rotate(-2deg)}
-.pol::before{content:"";position:absolute;top:-12px;left:50%;width:100px;height:24px;transform:translateX(-50%) rotate(3deg);background:rgba(222,212,184,.7)}
+.pol{position:relative;max-width:340px;margin:30px auto 22px;background:#fff;padding:10px 10px 34px;box-shadow:0 2px 6px rgba(0,0,0,.12),0 12px 28px rgba(0,0,0,.12);transform:rotate(-2deg)}
 .pol img{display:block;width:100%;height:auto}
 .pol figcaption{font-family:"La Belle Aurore",cursive;font-size:20px;color:#3b3a33;margin-top:6px}
 .info{margin:30px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:14px}
@@ -42,17 +46,17 @@ h1{font-size:clamp(46px,13vw,66px)}
 .info dd{margin:0}
 .small{font-size:15px;color:var(--soft);margin:12px 0 0}
 </style>
+<figure class="pol"><img src="foto.jpg" width="1000" height="803" data-talt="alt" alt="Nora y Jon sonriendo; ella sujeta una tarjeta de invitación de su boda"></figure>
 <div class="lang" role="group" aria-label="Hizkuntza / Idioma"><button type="button" data-l="eu" aria-pressed="false">Euskara</button><button type="button" data-l="es" aria-pressed="true">Castellano</button></div>
-<p class="date" data-t="dateLine">Diciembre de 2026</p>
 <h1 data-t="sign">Nora y Jon</h1>
 <div class="lead">
 <p data-t="hello">Queridos amigos y familia:</p>
 <p data-t="p1">Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.</p>
 </div>
-<figure class="pol"><img src="foto.jpg" width="1000" height="803" data-talt="alt" alt="Nora y Jon sonriendo; ella sujeta una tarjeta de invitación de su boda"></figure>
 <dl class="info">
 <div><dt data-t="dFecha">Fecha</dt><dd data-t="fecha">Sábado, 6 de marzo de 2027</dd></div>
-<div><dt data-t="dLugar">Lugar</dt><dd data-t="tbd">Por confirmar</dd></div>
+<div><dt data-t="dCere">Ceremonia</dt><dd>Parroquia de Andra Mari Eliza</dd></div>
+<div><dt data-t="dCele">Celebración</dt><dd>Torre Loizaga</dd></div>
 <div><dt data-t="dHora">Hora</dt><dd data-t="tbd">Por confirmar</dd></div>
 </dl>
 <p class="small"><span data-t="more">Iremos añadiendo aquí el resto de detalles.</span> <span id="cd"></span></p>
@@ -92,7 +96,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .thx h3{font-size:36px;margin:0 0 8px}
 .thx p{margin:0 0 6px}
 .thx .pv{font-size:14px;color:var(--soft);margin-top:16px}
-.sign{margin:52px 0 40px}
+.sign{margin:52px 0 70px}
 .sign p{margin:0}
 .sign .rosa{display:block;width:64px;height:auto;margin:14px auto 0}
 .sign .n{font-family:"La Belle Aurore",cursive;font-size:36px;line-height:1.3;color:var(--green);margin-top:2px}
@@ -146,20 +150,20 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 <div class="sign">
 <p data-t="hug">Un abrazo,</p>
 <p class="n" data-t="sign">Nora y Jon</p>
-<img class="rosa" src="rosa.webp" width="129" height="123" alt="">
 </div>
+<div class="mapa"><img src="planning.webp" width="1400" height="933" data-talt="mapAlt" alt="Mapa: de la Parroquia de Andra Mari Eliza a Torre Loizaga en autobús. Autobuses a las 11:00 PM y a la 1:00 AM."></div>
 </main>
 
 <script>
 {
   // Pega aquí la URL de la aplicación web de Apps Script (acaba en /exec)
-  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwyXA9yRtFK-jLFqJXQra91yssbW20eMeVnr_jRY2_kJi2F47HzHPReial80uXHmJzriA/exec';
+  const ENDPOINT = '';
 
   const T = {
     es: {
       doc:'Nora y Jon · 6 de marzo de 2027', dateLine:'Diciembre de 2026', sign:'Nora y Jon', hello:'Queridos amigos y familia:',
       p1:'Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.',
-      dFecha:'Fecha', dLugar:'Lugar', dHora:'Hora', fecha:'Sábado, 6 de marzo de 2027', tbd:'Por confirmar',
+      dFecha:'Fecha', dCere:'Ceremonia', dCele:'Celebración', mapAlt:'Mapa: de la Parroquia de Andra Mari Eliza a Torre Loizaga en autobús. Autobuses a las 11:00 PM y a la 1:00 AM.', dLugar:'Lugar', dHora:'Hora', fecha:'Sábado, 6 de marzo de 2027', tbd:'Por confirmar',
       more:'Iremos añadiendo aquí el resto de detalles.', days:n=>`Faltan ${n} días.`, tomorrow:'¡Es mañana!', today:'¡Es hoy!',
       q:'¿Vienes?', sub:'Cuéntanos si podrás estar.', name:'Tu nombre y apellidos', att:'Asistencia',
       yes:'¡Sí, iré!', no:'No puedo ir', who:'¿Con quién vienes?', solo:'Voy solo/a', pareja:'Con mi pareja', grupo:'Con más personas',
@@ -174,7 +178,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
     eu: {
       doc:'Nora eta Jon · 2027ko martxoaren 6a', dateLine:'2026ko abendua', sign:'Nora eta Jon', hello:'Lagun eta senide maiteok:',
       p1:'2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dugu.',
-      dFecha:'Data', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, larunbata', tbd:'Zehazteke',
+      dFecha:'Data', dCere:'Zeremonia', dCele:'Ospakizuna', mapAlt:'Mapa: Andra Mari elizatik Loizaga dorrera autobusez. Autobusak 11:00 PM-etan eta 1:00 AM-etan.', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, larunbata', tbd:'Zehazteke',
       more:'Gainerako xehetasunak hemen jarriko ditugu.', days:n=>`${n} egun falta dira.`, tomorrow:'Bihar da!', today:'Gaur da!',
       q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', name:'Zure izen-abizenak', att:'Etorrera',
       yes:'Bai, joango naiz!', no:'Ezin naiz joan', who:'Norekin etorriko zara?', solo:'Bakarrik noa', pareja:'Nire bikotearekin', grupo:'Beste batzuekin',
