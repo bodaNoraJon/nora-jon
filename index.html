@@ -151,13 +151,15 @@ body:has(.thx[open]){overflow:hidden}
 .album-flash{position:absolute;z-index:3;top:24%;left:18%;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0%,#fffff8 20%,#fff5cf91 40%,transparent 73%);transform:scale(.3)}
 .album-stage.is-printing .album-flash{animation:album-flash .5s ease-out both}
 @keyframes album-flash{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:scale(2.2)}100%{opacity:0;transform:scale(3)}}
-.album-print{position:relative;z-index:1;width:78%;margin:0 auto;padding:0;max-height:0;border:0;background:#fffdf9;box-shadow:0 4px 14px #57473028;opacity:0;visibility:hidden;transform:translateY(-76%) scale(.62);pointer-events:none;overflow:hidden;transition:max-height .85s ease,margin .85s ease}
+.album-print{position:relative;z-index:1;width:78%;margin:0 auto;padding:0;max-height:0;border:0;background:#fffdf9;box-shadow:0 4px 14px #57473028;opacity:0;visibility:hidden;transform:translateY(-76%) scale(.61);transform-origin:top center;pointer-events:none;overflow:hidden;transition:max-height .85s ease,margin .85s ease}
 .album-print img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#f4f0e9}
 .album-print figcaption{font-family:"La Belle Aurore",cursive;font-size:18px;line-height:1;margin:10px 0 3px;color:var(--green)}
-.album-stage.is-printed .album-print{max-height:520px;margin:-16px auto 13px;padding:9px 9px 13px;border:1px solid #e7e0d3;opacity:1;visibility:visible;transform:rotate(1.5deg);overflow:visible}
-.album-stage.is-printing .album-print{animation:album-print 1s .14s cubic-bezier(.2,.7,.25,1) both}
+.album-stage.is-printed .album-print{max-height:520px;margin:14px auto 13px;padding:9px 9px 13px;border:1px solid #e7e0d3;opacity:1;visibility:visible;transform:rotate(1.5deg);overflow:visible}
+.album-stage.is-printing .album-print{animation:album-print 1.65s .14s ease-in-out both}
 .album-stage.is-printing .album-print img{animation:album-develop 1.8s .4s both ease-out}
-@keyframes album-print{from{opacity:0;visibility:hidden;transform:translateY(-76%) scale(.62)}15%{opacity:1;visibility:visible}to{opacity:1;visibility:visible;transform:rotate(1.5deg)}}
+/* El papel mantiene el ancho de la ranura durante la impresión (0,61 × 78% ≈ 48% de la escena).
+   Solo se amplía cuando ya está separado de la cámara. */
+@keyframes album-print{0%{opacity:0;visibility:hidden;transform:translateY(-76%) scale(.61)}10%{opacity:1;visibility:visible}65%,73%{opacity:1;visibility:visible;transform:translateY(0) scale(.61)}100%{opacity:1;visibility:visible;transform:rotate(1.5deg)}}
 @keyframes album-develop{from{filter:brightness(1.7) contrast(.12) saturate(.1)}to{filter:none}}
 .album-hint{font-size:15px;color:var(--soft);font-style:italic;margin:0!important;min-height:24px}
 .album-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 21px;min-height:46px;margin:14px auto 0;border:1px solid var(--green);border-radius:4px;text-decoration:none;color:var(--green);font-size:18px}
@@ -454,7 +456,7 @@ body:has(.thx[open]){overflow:hidden}
         $('albumPrint').setAttribute('aria-hidden', 'false');
         printTimer = setTimeout(() => stage.classList.remove('is-printing'), 2300);
       } finally {
-        setTimeout(() => { printing = false; }, 950);
+        setTimeout(() => { printing = false; }, 1850);
       }
     });
     document.querySelector('.lang').addEventListener('click', e => {
