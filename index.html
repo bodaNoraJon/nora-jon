@@ -460,8 +460,8 @@ body:has(.thx[open]){overflow:hidden}
     return false;
   }
   function bind() {
-    // Las cinco fotos se guardan en la misma carpeta que index.html.
-    const filmFiles = Array.from({length:5}, (_, i) => 'polaroit' + (i + 1) + '.png');
+    // Las seis fotos se guardan en la misma carpeta que index.html.
+    const filmFiles = Array.from({length:6}, (_, i) => 'polaroit' + (i + 1) + '.png');
     const filmPhoto = $('albumPrint').querySelector('img');
     const fallbackFilm = filmPhoto.getAttribute('src');
     let filmReady, filmDeck = [], lastFilm = '', printTimer, printing = false;
