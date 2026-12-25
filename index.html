@@ -40,6 +40,47 @@ mask-composite:intersect}
 @media(max-width:350px){.mapa{margin-inline:-13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* Sorpresa al tocar la foto inicial: se levanta la esquina y se pasa la página. */
+.pol-story{padding-bottom:9px;perspective:1000px}
+.story-trigger{display:block;width:100%;padding:0;border:0;background:transparent;color:var(--soft);font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-origin:left center}
+.story-trigger:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.story-hint{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:15px;font-style:italic;line-height:1.2;padding:8px 0 2px}
+.story-hint>span:first-child{color:var(--green);font-size:21px;font-style:normal;line-height:1}
+.story-cover{display:block;position:relative;isolation:isolate;transform-origin:left center}
+.story-cover::after{content:"";position:absolute;right:0;bottom:0;width:17px;height:17px;background:linear-gradient(135deg,#fffdf5 0%,#e0d4c1 46%,#a99a85 49%,#faf7f0 51%);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-2px -2px 2px #30261b40);pointer-events:none}
+.story-trigger.is-turning .story-cover{animation:story-lift .48s ease-in both}
+.story-trigger.is-turning .story-cover::after{animation:story-corner .48s ease-in both}
+@keyframes story-lift{0%{transform:none}65%{transform:perspective(850px) rotateY(-12deg) rotateZ(-.5deg);filter:drop-shadow(5px 5px 4px #30261b30)}100%{transform:perspective(850px) rotateY(-32deg) rotateZ(-1deg);filter:drop-shadow(9px 5px 7px #30261b42)}}
+@keyframes story-corner{0%{width:17px;height:17px}100%{width:45px;height:45px}}
+.story-dialog{width:min(calc(100% - 24px),640px);max-width:640px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 12px 55px #30261b50;text-align:center}
+.story-dialog::backdrop{background:#30261b99;backdrop-filter:blur(3px)}
+body:has(.story-dialog[open]){overflow:hidden}
+.story-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper);padding:8px 12px;border-bottom:1px solid var(--line)}
+.story-head h2{color:var(--green);font-size:25px;padding-left:4px;text-align:left}
+.story-close{border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--green);font:26px/1 Georgia,serif;width:44px;height:44px;flex:none;cursor:pointer}
+.story-close:focus-visible,.story-back:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.story-stage{position:relative;overflow:hidden;isolation:isolate;margin:10px 10px 0;background:#f2eade}
+.story-stage img{width:100%;height:auto;display:block}
+/* La portada de papel se abre de derecha a izquierda sobre la primera página. */
+.story-stage{perspective:1300px;perspective-origin:20% center}
+.story-page-turn{position:absolute;inset:0;z-index:2;pointer-events:none;transform-origin:left center;backface-visibility:hidden;transform:rotateY(-105deg);visibility:hidden;
+  background:linear-gradient(90deg,#cbbca277 0%,transparent 5%,transparent 92%,#a08d7622 100%),linear-gradient(135deg,#fffdf7,#f3eadb);border:1px solid #e1d6c3;box-shadow:8px 4px 18px #3a2a2750;
+  display:flex;align-items:center;justify-content:center;padding:clamp(12px,4%,26px)}
+.story-page-turn img{width:100%;height:auto;max-height:92%;object-fit:contain;display:block;filter:drop-shadow(0 3px 4px #30261b20)}
+.story-page-turn::after{content:"";position:absolute;right:0;bottom:0;width:clamp(32px,12%,72px);aspect-ratio:1;background:linear-gradient(135deg,#fffcf4 12%,#e5d7c3 43%,#aa967c 49%,#faf7f0 51%);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-3px -3px 3px #30261b40)}
+.story-dialog[open] .story-page-turn{animation:story-paper-turn 1.0s cubic-bezier(.36,.03,.24,1) .06s both}
+@keyframes story-paper-turn{
+  0%{visibility:visible;transform:rotateY(0);opacity:1}
+  18%{visibility:visible;transform:rotateY(-9deg) skewY(-.8deg);opacity:1}
+  66%{visibility:visible;transform:rotateY(-58deg);opacity:1}
+  92%{visibility:visible;transform:rotateY(-91deg);opacity:1}
+  100%{visibility:hidden;transform:rotateY(-105deg);opacity:0}
+}
+.story-back{margin:12px auto 16px;padding:8px 18px;font:inherit;min-height:44px;border:1px solid var(--green);color:var(--green);background:transparent;border-radius:4px;cursor:pointer}
+.story-error{padding:18px 12px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.story-trigger.is-turning .story-cover,.story-trigger.is-turning .story-cover::after,.story-dialog[open] .story-page-turn{animation:none!important}}
+</style>
 </head>
 <body>
 <main class="sheet">
@@ -69,7 +110,12 @@ h1{font-size:clamp(47px,12vw,66px);margin-top:17px;color:var(--green);letter-spa
 </style>
 
 <div class="lang" role="group" aria-label="Hizkuntza / Idioma"><button type="button" data-l="eu" aria-pressed="true">Euskara</button><button type="button" data-l="es" aria-pressed="false">Castellano</button></div>
-<figure class="pol"><img src="foto.jpeg" width="813" height="1040" data-talt="alt" alt="Nora eta Jon irribarrez; Norak ezkontzako gonbidapen-txartel bat dauka eskuan"></figure>
+<figure class="pol pol-story">
+  <button type="button" class="story-trigger" id="storyOpen" aria-haspopup="dialog" aria-controls="storyDialog" aria-label="Gure istorioa ikusi">
+    <span class="story-cover"><img src="foto.jpeg" width="813" height="1040" data-talt="alt" alt="Nora eta Jon irribarrez; Norak ezkontzako gonbidapen-txartel bat dauka eskuan"></span>
+    <span class="story-hint"><span aria-hidden="true">↗</span> <span data-t="storyHint">Ukitu argazkia · Gure istorioa</span></span>
+  </button>
+</figure>
 <h1 data-t="sign">Nora eta Jon</h1>
 <div class="lead">
 <p data-t="hello">Lagun eta senide maiteok:</p>
@@ -77,7 +123,7 @@ h1{font-size:clamp(47px,12vw,66px);margin-top:17px;color:var(--green);letter-spa
 </div>
 <dl class="info">
 <div><dt data-t="dFecha">Data</dt><dd data-t="fecha">2027ko martxoaren 6a, zapatua</dd></div>
-<div><dt data-t="dCere">Zeremonia</dt><dd><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Parroquia%20de%20Santa%20Mar%C3%ADa%20de%20Getxo%2C%20Andra%20Mari%2C%20Maidagan%2C%20Getxo%2C%20Bizkaia%2C%20Espa%C3%B1a" target="_blank" rel="noopener noreferrer" data-t="church">Andra Mari Eliza</a> · 12:30</dd></div>
+<div><dt data-t="dCere">Zeremonia</dt><dd><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Parroquia%20de%20Santa%20Mar%C3%ADa%20de%20Getxo%2C%20Andra%20Mari%2C%20Maidagan%2C%20Getxo%2C%20Bizkaia%2C%20Espa%C3%B1a" target="_blank" rel="noopener noreferrer" data-t="church">Andra Mari Eliza</a> · 13:00</dd></div>
 <div><dt data-t="dCele">Ospakizuna</dt><dd><a class="place-link" href="https://www.google.com/maps/search/?api=1&amp;query=Torre%20Loizaga%2C%20Barrio%20Concejuelo%2C%20Galdames%2C%20Bizkaia%2C%20Espa%C3%B1a" target="_blank" rel="noopener noreferrer">Torre Loizaga</a></dd>
 </div>
 
@@ -280,6 +326,19 @@ body:has(.thx[open]){overflow:hidden}
 <p class="n" data-t="sign">Nora eta Jon</p>
 </div>
 </main>
+<dialog class="story-dialog" id="storyDialog" aria-labelledby="storyTitle">
+  <div class="story-head">
+    <h2 id="storyTitle" data-t="storyTitle">Gure istorioa</h2>
+    <button class="story-close" id="storyClose" type="button" aria-label="Itxi" autofocus>×</button>
+  </div>
+  <div class="story-stage">
+    <img id="storyImage" src="komikia.jpeg" width="1024" height="1536" loading="lazy" decoding="async" data-talt="storyAlt" alt="Nora eta Jonen istorioa sei binetatan">
+    <div class="story-page-turn" aria-hidden="true"><img src="foto.jpeg" alt="" width="813" height="1040" decoding="async"></div>
+    <p class="story-error" id="storyError" data-t="storyError" hidden>Komikia ezin izan da kargatu.</p>
+  </div>
+  <button type="button" class="story-back" id="storyBack" data-t="storyBack">Gonbidapenera bueltatu</button>
+</dialog>
+
 
 <script>
 {
@@ -288,8 +347,9 @@ body:has(.thx[open]){overflow:hidden}
 
   const T = {
     es: {
+      storyHint:'Toca la foto · Nuestra historia', storyTitle:'Nuestra historia', storyOpen:'Descubrir nuestra historia', storyClose:'Cerrar', storyBack:'Volver a la invitación', storyAlt:'La historia de Nora y Jon en seis viñetas', storyError:'No se ha podido cargar el cómic.',
       albumTitle:'Fotos de la boda', albumText:'¡Nos encantaría ver la boda a través de vuestros ojos! Compartid aquí las fotos que saquéis ese día.', albumHint:'¡Toca la cámara!', albumOpen:'Ver y subir fotos ↗', albumCamera:'Toca la cámara para hacer una foto', albumPhoto:'Foto sorpresa de Nora y Jon',
-      doc:'Nora y Jon · 6 de marzo de 2027', dateLine:'Diciembre de 2026', sign:'Nora y Jon', hello:'Queridos familia y amigos:',
+      doc:'Nora y Jon · 6 de marzo de 2027', dateLine:'Diciembre de 2026', sign:'Nora y Jon', hello:'Queridos amigos y familia:',
       p1:'Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.',
       dFecha:'Fecha', dCere:'Ceremonia', dCele:'Celebración', church:'Iglesia de Andra Mari Eliza', transport:'Autobuses de vuelta: 23:00 y 01:00', mapAlt:'Mapa: de la Iglesia de Andra Mari Eliza a Torre Loizaga en autobús.', dLugar:'Lugar', dHora:'Hora', fecha:'Sábado, 6 de marzo de 2027', tbd:'Por confirmar',
       more:'Iremos añadiendo aquí el resto de detalles.', days:n=>`Faltan ${n} días.`, tomorrow:'¡Es mañana!', today:'¡Es hoy!',
@@ -306,8 +366,9 @@ body:has(.thx[open]){overflow:hidden}
       miss:'Te echaremos de menos.', done:'Respuesta enviada.', accept:'Aceptar', editResponse:'Modificar mi respuesta', changeNote:'Si cambias de opinión o necesitas modificar algún dato, vuelve a rellenar el formulario con el mismo nombre y apellidos y, por favor, avisa a Nora o a Jon.', pv:'Vista previa: esta respuesta todavía no se guarda en ningún sitio.', hug:'Un abrazo,', cap:'Ensayando para el gran día', alt:'Nora y Jon sonriendo; ella sujeta una tarjeta de invitación de su boda'
     },
     eu: {
+      storyHint:'Ukitu argazkia · Gure istorioa', storyTitle:'Gure istorioa', storyOpen:'Gure istorioa ikusi', storyClose:'Itxi', storyBack:'Gonbidapenera bueltatu', storyAlt:'Nora eta Jonen istorioa sei binetatan', storyError:'Komikia ezin izan da kargatu.',
       albumTitle:'Ezkontzako argazkiak', albumText:'Egun horretan ateratzen dozuezan argazkiak hemen partekatu ahal izango dozuez!', albumHint:'Ukitu kamera!', albumOpen:'Argazkiak ikusi eta igo ↗', albumCamera:'Ukitu kamera argazkia ateratzeko', albumPhoto:'Nora eta Jonen ezusteko argazkia',
-      doc:'Nora eta Jon · 2027ko martxoaren 6a', dateLine:'2026ko abendua', sign:'Nora eta Jon', hello:'Senide eta lagun maiteok:',
+      doc:'Nora eta Jon · 2027ko martxoaren 6a', dateLine:'2026ko abendua', sign:'Nora eta Jon', hello:'Lagun eta senide maiteok:',
       p1:'2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dogu.',
       dFecha:'Data', dCere:'Zeremonia', dCele:'Ospakizuna', church:'Andra Mari Eliza', transport:'Itzulerako autobusak: 23:00 eta 01:00', mapAlt:'Mapa: Andra Mari elizatik Loizaga dorrera autobusez.', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, zapatua', tbd:'Zehazteke',
       more:'Gainerako xehetasunak hemen jarriko ditugu.', days:n=>`${n} egun falta dira.`, tomorrow:'Bihar da!', today:'Gaur da!',
@@ -342,6 +403,15 @@ body:has(.thx[open]){overflow:hidden}
     document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     document.querySelectorAll('[data-tp]').forEach(e => { e.placeholder = t(e.dataset.tp); });
     document.querySelectorAll('[data-talt]').forEach(e => { e.alt = t(e.dataset.talt); });
+    const comicFile = S.lang === 'eu' ? 'komikia.jpeg' : 'comic.jpeg';
+    const storyImage = $('storyImage');
+    if (storyImage.getAttribute('src') !== comicFile) {
+      storyImage.hidden = false;
+      $('storyError').hidden = true;
+      storyImage.src = comicFile;
+    }
+    $('storyOpen').setAttribute('aria-label', t('storyOpen'));
+    $('storyClose').setAttribute('aria-label', t('storyClose'));
     $('albumCamera').setAttribute('aria-label', t('albumCamera'));
     $('albumPrint').querySelector('img').alt = t('albumPhoto');
     $('attg').setAttribute('aria-label', t('att'));
@@ -460,6 +530,44 @@ body:has(.thx[open]){overflow:hidden}
     return false;
   }
   function bind() {
+    // La foto de portada revela el cómic sin salir de la invitación.
+    const storyOpen = $('storyOpen'), storyDialog = $('storyDialog'), storyImage = $('storyImage');
+    function storyFailed() {
+      storyImage.hidden = true;
+      $('storyError').hidden = false;
+    }
+    storyImage.addEventListener('load', () => {
+      storyImage.hidden = false;
+      $('storyError').hidden = true;
+    });
+    storyImage.addEventListener('error', storyFailed);
+    if (storyImage.complete && !storyImage.naturalWidth) storyFailed();
+    storyOpen.addEventListener('click', () => {
+      if (storyDialog.open || storyOpen.classList.contains('is-turning')) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reveal = () => {
+        storyDialog.showModal();
+        storyDialog.scrollTop = 0;
+      };
+      if (reduced) reveal();
+      else {
+        storyOpen.classList.add('is-turning');
+        setTimeout(reveal, 450);
+        setTimeout(() => storyOpen.classList.remove('is-turning'), 510);
+      }
+    });
+    $('storyClose').addEventListener('click', () => storyDialog.close());
+    $('storyBack').addEventListener('click', () => storyDialog.close());
+    storyDialog.addEventListener('click', e => {
+      if (e.target === storyDialog) {
+        const r = storyDialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) storyDialog.close();
+      }
+    });
+    storyDialog.addEventListener('close', () => {
+      storyOpen.classList.remove('is-turning');
+      storyOpen.focus({preventScroll:true});
+    });
     // Las seis fotos se guardan en la misma carpeta que index.html.
     const filmFiles = Array.from({length:6}, (_, i) => 'polaroit' + (i + 1) + '.png');
     const filmPhoto = $('albumPrint').querySelector('img');
