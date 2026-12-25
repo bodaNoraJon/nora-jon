@@ -42,11 +42,9 @@ mask-composite:intersect}
 </style>
 <style>
 /* Sorpresa al tocar la foto inicial: se levanta la esquina y se pasa la página. */
-.pol-story{padding-bottom:9px;perspective:1000px}
+.pol.pol-story{padding-bottom:25px;perspective:1000px;box-shadow:1px 2px 0 #f4eee4,2px 3px 0 #d9cdbd,3px 5px 0 #faf6ef,4px 6px 0 #e1d6c6,0 9px 24px #35291f20}
 .story-trigger{display:block;width:100%;padding:0;border:0;background:transparent;color:var(--soft);font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-origin:left center}
 .story-trigger:focus-visible{outline:2px solid var(--green);outline-offset:4px}
-.story-hint{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:15px;font-style:italic;line-height:1.2;padding:8px 0 2px}
-.story-hint>span:first-child{color:var(--green);font-size:21px;font-style:normal;line-height:1}
 .story-cover{display:block;position:relative;isolation:isolate;transform-origin:left center}
 .story-cover::after{content:"";position:absolute;right:0;bottom:0;width:17px;height:17px;background:linear-gradient(135deg,#fffdf5 0%,#e0d4c1 46%,#a99a85 49%,#faf7f0 51%);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-2px -2px 2px #30261b40);pointer-events:none}
 .story-trigger.is-turning .story-cover{animation:story-lift .48s ease-in both}
@@ -56,8 +54,8 @@ mask-composite:intersect}
 .story-dialog{width:min(calc(100% - 24px),640px);max-width:640px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 12px 55px #30261b50;text-align:center}
 .story-dialog::backdrop{background:#30261b99;backdrop-filter:blur(3px)}
 body:has(.story-dialog[open]){overflow:hidden}
-.story-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper);padding:8px 12px;border-bottom:1px solid var(--line)}
-.story-head h2{color:var(--green);font-size:25px;padding-left:4px;text-align:left}
+.story-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:8px;background:var(--paper);padding:8px 12px;border-bottom:1px solid var(--line)}
+.story-head h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .story-close{border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--green);font:26px/1 Georgia,serif;width:44px;height:44px;flex:none;cursor:pointer}
 .story-close:focus-visible,.story-back:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .story-stage{position:relative;overflow:hidden;isolation:isolate;margin:10px 10px 0;background:#f2eade}
@@ -113,7 +111,6 @@ h1{font-size:clamp(47px,12vw,66px);margin-top:17px;color:var(--green);letter-spa
 <figure class="pol pol-story">
   <button type="button" class="story-trigger" id="storyOpen" aria-haspopup="dialog" aria-controls="storyDialog" aria-label="Gure istorioa ikusi">
     <span class="story-cover"><img src="foto.jpeg" width="813" height="1040" data-talt="alt" alt="Nora eta Jon irribarrez; Norak ezkontzako gonbidapen-txartel bat dauka eskuan"></span>
-    <span class="story-hint"><span aria-hidden="true">↗</span> <span data-t="storyHint">Ukitu argazkia · Gure istorioa</span></span>
   </button>
 </figure>
 <h1 data-t="sign">Nora eta Jon</h1>
@@ -136,7 +133,8 @@ h1{font-size:clamp(47px,12vw,66px);margin-top:17px;color:var(--green);letter-spa
 <style>
 .rsvp{margin-top:30px;scroll-margin-top:24px}
 .rsvp h2{font-size:42px;color:var(--green)}
-.rsvp .sub{margin:6px 0 20px}
+.rsvp .sub{margin:6px 0 5px}
+.rsvp-deadline{margin:0 auto 20px;max-width:32ch;color:var(--green);font-size:17px;font-style:italic;line-height:1.4}
 label,.lab{display:block;font-weight:500;margin:24px 0 8px}
 input[type=text],input[type=email],textarea,select{font:inherit;font-size:17px;color:var(--ink)}
 input[type=text],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--soft);border-radius:0;padding:8px 2px;min-height:44px;text-align:center}
@@ -229,6 +227,7 @@ body:has(.thx[open]){overflow:hidden}
 <section class="rsvp" id="rsvp">
 <h2 data-t="q">Etorriko zara?</h2>
 <p class="sub" data-t="sub">Esan iezaguzu etorriko zaren ala ez.</p>
+<p class="rsvp-deadline" data-t="deadline">Formularioa bete urtarrilaren 31 baino lehen.</p>
 <form id="f" novalidate>
 <p class="lab" data-t="name">Zure izen-abizenak</p>
 <div class="name-fields">
@@ -347,13 +346,13 @@ body:has(.thx[open]){overflow:hidden}
 
   const T = {
     es: {
-      storyHint:'Toca la foto · Nuestra historia', storyTitle:'Nuestra historia', storyOpen:'Descubrir nuestra historia', storyClose:'Cerrar', storyBack:'Volver a la invitación', storyAlt:'La historia de Nora y Jon en seis viñetas', storyError:'No se ha podido cargar el cómic.',
+      storyTitle:'Nuestra historia', storyOpen:'Descubrir nuestra historia', storyClose:'Cerrar', storyBack:'Volver a la invitación', storyAlt:'La historia de Nora y Jon en seis viñetas', storyError:'No se ha podido cargar el cómic.',
       albumTitle:'Fotos de la boda', albumText:'¡Nos encantaría ver la boda a través de vuestros ojos! Compartid aquí las fotos que saquéis ese día.', albumHint:'¡Toca la cámara!', albumOpen:'Ver y subir fotos ↗', albumCamera:'Toca la cámara para hacer una foto', albumPhoto:'Foto sorpresa de Nora y Jon',
       doc:'Nora y Jon · 6 de marzo de 2027', dateLine:'Diciembre de 2026', sign:'Nora y Jon', hello:'Queridos amigos y familia:',
       p1:'Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.',
       dFecha:'Fecha', dCere:'Ceremonia', dCele:'Celebración', church:'Iglesia de Andra Mari Eliza', transport:'Autobuses de vuelta: 23:00 y 01:00', mapAlt:'Mapa: de la Iglesia de Andra Mari Eliza a Torre Loizaga en autobús.', dLugar:'Lugar', dHora:'Hora', fecha:'Sábado, 6 de marzo de 2027', tbd:'Por confirmar',
       more:'Iremos añadiendo aquí el resto de detalles.', days:n=>`Faltan ${n} días.`, tomorrow:'¡Es mañana!', today:'¡Es hoy!',
-      q:'¿Vienes?', sub:'Cuéntanos si podrás estar.', name:'Tu nombre y apellidos', att:'Asistencia',
+      q:'¿Vienes?', sub:'Cuéntanos si podrás estar.', deadline:'Por favor, rellena el formulario antes del 31 de enero.', name:'Tu nombre y apellidos', att:'Asistencia',
       yes:'¡Sí, iré!', no:'No puedo ir', busQ:'¿Necesitas autobús para llegar a la iglesia?', busYes:'Sí', busNo:'No', busOrigin:'¿Desde dónde?', busNote:'Si marcas que necesitas autobús, contaremos una plaza para ti y para cada persona que venga contigo. Si no vais todos en autobús, por favor, avisa a Nora o a Jon.', eBus:'Dinos si necesitas autobús para llegar a la iglesia.', eOrigin:'Selecciona desde dónde necesitas el autobús.', who:'¿Con quién vienes?', solo:'Voy solo/a', pareja:'Con mi pareja', grupo:'Con más personas',
       add:'+ Añadir otra persona', acomp:'Voy acompañado/a', addKid:'+ Añadir un niño/a', personN:i=>`Persona ${i}`, namePh:'Nombre y apellidos', eNone:'Añade al menos a una persona o marca «Voy solo/a».', menuMe:'Elige tu menú', normal:'Normal', veg:'Vegetariano', kidMenu:'Infantil', pregMenu:'Embarazadas', menuOf:i=>`Menú de la persona ${i}`, partner:'Nombre de tu pareja', person:i=>`Nombre de la persona ${i}`, remove:i=>`Quitar persona ${i}`,
       al:'Alergias o intolerancias (opcional)', alPh:'Tuyas o de quien venga contigo', ms:'¿Quieres dejarnos un mensaje? (opcional)',
@@ -366,13 +365,13 @@ body:has(.thx[open]){overflow:hidden}
       miss:'Te echaremos de menos.', done:'Respuesta enviada.', accept:'Aceptar', editResponse:'Modificar mi respuesta', changeNote:'Si cambias de opinión o necesitas modificar algún dato, vuelve a rellenar el formulario con el mismo nombre y apellidos y, por favor, avisa a Nora o a Jon.', pv:'Vista previa: esta respuesta todavía no se guarda en ningún sitio.', hug:'Un abrazo,', cap:'Ensayando para el gran día', alt:'Nora y Jon sonriendo; ella sujeta una tarjeta de invitación de su boda'
     },
     eu: {
-      storyHint:'Ukitu argazkia · Gure istorioa', storyTitle:'Gure istorioa', storyOpen:'Gure istorioa ikusi', storyClose:'Itxi', storyBack:'Gonbidapenera bueltatu', storyAlt:'Nora eta Jonen istorioa sei binetatan', storyError:'Komikia ezin izan da kargatu.',
+      storyTitle:'Gure istorioa', storyOpen:'Gure istorioa ikusi', storyClose:'Itxi', storyBack:'Gonbidapenera bueltatu', storyAlt:'Nora eta Jonen istorioa sei binetatan', storyError:'Komikia ezin izan da kargatu.',
       albumTitle:'Ezkontzako argazkiak', albumText:'Egun horretan ateratzen dozuezan argazkiak hemen partekatu ahal izango dozuez!', albumHint:'Ukitu kamera!', albumOpen:'Argazkiak ikusi eta igo ↗', albumCamera:'Ukitu kamera argazkia ateratzeko', albumPhoto:'Nora eta Jonen ezusteko argazkia',
       doc:'Nora eta Jon · 2027ko martxoaren 6a', dateLine:'2026ko abendua', sign:'Nora eta Jon', hello:'Lagun eta senide maiteok:',
       p1:'2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dogu.',
       dFecha:'Data', dCere:'Zeremonia', dCele:'Ospakizuna', church:'Andra Mari Eliza', transport:'Itzulerako autobusak: 23:00 eta 01:00', mapAlt:'Mapa: Andra Mari elizatik Loizaga dorrera autobusez.', dLugar:'Lekua', dHora:'Ordua', fecha:'2027ko martxoaren 6a, zapatua', tbd:'Zehazteke',
       more:'Gainerako xehetasunak hemen jarriko ditugu.', days:n=>`${n} egun falta dira.`, tomorrow:'Bihar da!', today:'Gaur da!',
-      q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', name:'Zure izen-abizenak', att:'Etorrera',
+      q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', deadline:'Formularioa bete urtarrilaren 31 baino lehen.', name:'Zure izen-abizenak', att:'Etorrera',
       yes:'Bai joango naz', no:'Ezin naz joan', busQ:'Autobusik behar dozu Elizara heltzeko?', busYes:'Bai', busNo:'Ez', busOrigin:'Nondik?', busNote:'Autobusa behar dozula markatzen badozu, zuretzat eta zurekin datozen guztientzat lekua gordeko dogu. Guztiok autobusez joango ez bazarie, mesedez, abisatu Norari edo Joni.', eBus:'Esan iezaguzu elizara heltzeko autobusik behar dozun.', eOrigin:'Aukeratu nondik behar dozun autobusa.', who:'Norekin etorriko zara?', solo:'Bakarrik noa', pareja:'Nire bikotearekin', grupo:'Beste batzuekin',
       add:'+ Beste pertsona bat gehitu', acomp:'Norbaitegaz noa', addKid:'+ Haur bat gehitu', personN:i=>`${i}. pertsona`, namePh:'Izen-abizenak', eNone:'Gehitu gutxienez pertsona bat edo hautatu «Bakarrik noa».', menuMe:'Zure menua aukeratu', normal:'Arrunta', veg:'Begetarianoa', kidMenu:'Haurrena', pregMenu:'Haurdunentzat', menuOf:i=>`${i}. pertsonaren menua`, partner:'Zure bikotearen izena', person:i=>`${i}. pertsonaren izena`, remove:i=>`${i}. pertsona kendu`,
       al:'Alergiak edo intolerantziak (aukerakoa)', alPh:'Zureak edo zurekin datorrenarenak', ms:'Mezuren bat utzi nahi diguzu? (aukerakoa)',
