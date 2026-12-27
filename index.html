@@ -55,6 +55,21 @@ mask-composite:intersect}
 .story-dialog::backdrop{background:#30261b99;backdrop-filter:blur(3px)}
 body:has(.story-dialog[open]){overflow:hidden}
 .story-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:8px;background:var(--paper);padding:8px 12px;border-bottom:1px solid var(--line)}
+/* Controles discretos del álbum, visibles únicamente al abrirlo. */
+.story-nav{display:flex;align-items:center;justify-content:center;gap:7px;flex:1}
+.story-nav button{background:transparent;color:var(--green);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;font:24px/1 Georgia,serif;cursor:pointer;flex:none;touch-action:manipulation}
+.story-nav button:disabled{opacity:.28;cursor:default}
+.story-nav button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.story-count{min-width:50px;color:var(--soft);font-size:15px;white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums}
+/* Libro con páginas PNG numeradas: dos viñetas grandes en cada hoja. */
+.story-leaf{position:relative;overflow:hidden;background:#f7ead8;aspect-ratio:900/1400;transform-origin:left center;touch-action:pan-y pinch-zoom}
+.story-stage .story-leaf img{position:absolute;width:100%;height:auto;inset:0;display:block}
+.story-leaf .story-error{position:absolute;inset:0;display:grid;place-items:center;margin:0}
+.story-stage .story-turning-page{position:absolute;inset:0;z-index:1;pointer-events:none;backface-visibility:hidden;transform-origin:left center;width:100%;height:100%;object-fit:contain;background:#f7ead8;box-shadow:0 6px 18px #3a2a2755}
+.story-turning-page.turn-next{animation:leaf-turn-next .66s cubic-bezier(.36,.03,.24,1) both;transform-origin:left center}
+.story-turning-page.turn-prev{animation:leaf-turn-prev .66s cubic-bezier(.36,.03,.24,1) both;transform-origin:right center}
+@keyframes leaf-turn-next{0%{transform:rotateY(0)}35%{transform:rotateY(-25deg)}100%{transform:rotateY(-105deg);opacity:0}}
+@keyframes leaf-turn-prev{0%{transform:rotateY(0)}35%{transform:rotateY(25deg)}100%{transform:rotateY(105deg);opacity:0}}
 .story-head h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .story-close{border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--green);font:26px/1 Georgia,serif;width:44px;height:44px;flex:none;cursor:pointer}
 .story-close:focus-visible,.story-back:focus-visible{outline:2px solid var(--green);outline-offset:2px}
@@ -328,12 +343,20 @@ body:has(.thx[open]){overflow:hidden}
 <dialog class="story-dialog" id="storyDialog" aria-labelledby="storyTitle">
   <div class="story-head">
     <h2 id="storyTitle" data-t="storyTitle">Gure istorioa</h2>
+    <nav class="story-nav" aria-label="Komikia">
+      <button id="storyPrev" type="button" aria-label="Aurreko orria" disabled>‹</button>
+      <span class="story-count" id="storyCount" aria-live="polite">1 / 7</span>
+      <button id="storyNext" type="button" aria-label="Hurrengo orria">›</button>
+    </nav>
     <button class="story-close" id="storyClose" type="button" aria-label="Itxi" autofocus>×</button>
   </div>
   <div class="story-stage">
-    <img id="storyImage" src="komikia.jpeg" width="1024" height="1536" loading="lazy" decoding="async" data-talt="storyAlt" alt="Nora eta Jonen istorioa sei binetatan">
+    <div id="storyLeaf" class="story-leaf">
+      <img id="storyImage" src="komik_1.png" width="900" height="1400" loading="lazy" decoding="async" alt="Nora eta Jonen istorioa">
+      <p class="story-error" id="storyError" data-t="storyError" hidden>Komikia ezin izan da kargatu.</p>
+    </div>
+    <img id="storyTurningPage" class="story-turning-page" alt="" aria-hidden="true" hidden>
     <div class="story-page-turn" aria-hidden="true"><img src="foto.jpeg" alt="" width="813" height="1040" decoding="async"></div>
-    <p class="story-error" id="storyError" data-t="storyError" hidden>Komikia ezin izan da kargatu.</p>
   </div>
   <button type="button" class="story-back" id="storyBack" data-t="storyBack">Gonbidapenera bueltatu</button>
 </dialog>
@@ -346,7 +369,7 @@ body:has(.thx[open]){overflow:hidden}
 
   const T = {
     es: {
-      storyTitle:'Nuestra historia', storyOpen:'Descubrir nuestra historia', storyClose:'Cerrar', storyBack:'Volver a la invitación', storyAlt:'La historia de Nora y Jon en seis viñetas', storyError:'No se ha podido cargar el cómic.',
+      storyPrev:'Página anterior', storyNext:'Página siguiente', storyPage:(n,total)=>'Página '+n+' de '+total, storyAlts:['Nora y Jon de niños','Jon jugando a fútbol y Nora a balonmano','Nora y Jon con sus respectivas cuadrillas','Nora y Jon en la universidad de Deusto','Las familias de Nora y Jon','Ciclismo con Pogačar y Vingegaard y pala','La boda y el viaje de novios a China'], storyTitle:'Nuestra historia', storyOpen:'Descubrir nuestra historia', storyClose:'Cerrar', storyBack:'Volver a la invitación', storyAlt:'La historia de Nora y Jon en catorce viñetas', storyError:'No se ha podido cargar el cómic.',
       albumTitle:'Fotos de la boda', albumText:'¡Nos encantaría ver la boda a través de vuestros ojos! Compartid aquí las fotos que saquéis ese día.', albumHint:'¡Toca la cámara!', albumOpen:'Ver y subir fotos ↗', albumCamera:'Toca la cámara para hacer una foto', albumPhoto:'Foto sorpresa de Nora y Jon',
       doc:'Nora y Jon · 6 de marzo de 2027', dateLine:'Diciembre de 2026', sign:'Nora y Jon', hello:'Queridos amigos y familia:',
       p1:'Nos casamos el sábado 6 de marzo de 2027 y queremos celebrarlo con vosotros.',
@@ -365,7 +388,7 @@ body:has(.thx[open]){overflow:hidden}
       miss:'Te echaremos de menos.', done:'Respuesta enviada.', accept:'Aceptar', editResponse:'Modificar mi respuesta', changeNote:'Si cambias de opinión o necesitas modificar algún dato, vuelve a rellenar el formulario con el mismo nombre y apellidos y, por favor, avisa a Nora o a Jon.', pv:'Vista previa: esta respuesta todavía no se guarda en ningún sitio.', hug:'Un abrazo,', cap:'Ensayando para el gran día', alt:'Nora y Jon sonriendo; ella sujeta una tarjeta de invitación de su boda'
     },
     eu: {
-      storyTitle:'Gure istorioa', storyOpen:'Gure istorioa ikusi', storyClose:'Itxi', storyBack:'Gonbidapenera bueltatu', storyAlt:'Nora eta Jonen istorioa sei binetatan', storyError:'Komikia ezin izan da kargatu.',
+      storyPrev:'Aurreko orria', storyNext:'Hurrengo orria', storyPage:(n,total)=>total+' orritik '+n+'.a', storyAlts:['Nora eta Jon txikitan','Jon futbolean eta Nora eskubaloian','Nora eta Jon euren lagun-taldeakaz','Nora eta Jon Deustuko unibertsitatean','Nora eta Jonen familiak','Bizikletan Pogačar eta Vingegaardekin eta palan','Ezkontza eta eztei-bidaia Txinara'], storyTitle:'Gure istorioa', storyOpen:'Gure istorioa ikusi', storyClose:'Itxi', storyBack:'Gonbidapenera bueltatu', storyAlt:'Nora eta Jonen istorioa hamalau binetatan', storyError:'Komikia ezin izan da kargatu.',
       albumTitle:'Ezkontzako argazkiak', albumText:'Egun horretan ateratzen dozuezan argazkiak hemen partekatu ahal izango dozuez!', albumHint:'Ukitu kamera!', albumOpen:'Argazkiak ikusi eta igo ↗', albumCamera:'Ukitu kamera argazkia ateratzeko', albumPhoto:'Nora eta Jonen ezusteko argazkia',
       doc:'Nora eta Jon · 2027ko martxoaren 6a', dateLine:'2026ko abendua', sign:'Nora eta Jon', hello:'Lagun eta senide maiteok:',
       p1:'2027ko martxoaren 6an, larunbatean, ezkonduko gara, eta zuekin ospatu nahi dogu.',
@@ -396,19 +419,62 @@ body:has(.thx[open]){overflow:hidden}
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const days = Math.round((new Date(2027, 2, 6) - today) / 864e5);
 
+  // Para añadir hojas nuevas, sube comic_N.png y komik_N.png y modifica este número.
+  const comicPageCount = 7;
+  let storyIndex = 0, storyTurnTimer;
+  const comicFilename = index => (S.lang === 'eu' ? 'komik_' : 'comic_') + (index + 1) + '.png';
+  function preloadStoryNeighbors() {
+    [storyIndex - 1, storyIndex + 1].filter(i => i >= 0 && i < comicPageCount).forEach(i => {
+      const preload = new Image(); preload.src = comicFilename(i);
+    });
+  }
+  function stopStoryTurn() {
+    clearTimeout(storyTurnTimer);
+    const turning = $('storyTurningPage');
+    turning.hidden = true;
+    turning.classList.remove('turn-next','turn-prev');
+  }
+  function renderStoryPage(direction = 0) {
+    const img = $('storyImage'), turning = $('storyTurningPage');
+    const file = comicFilename(storyIndex);
+    const previous = img.getAttribute('src');
+    stopStoryTurn();
+    if (direction && previous && img.naturalWidth && !img.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      turning.src = previous;
+      turning.hidden = false;
+      void turning.offsetWidth;
+      turning.classList.add(direction > 0 ? 'turn-next' : 'turn-prev');
+      storyTurnTimer = setTimeout(stopStoryTurn, 700);
+    }
+    img.alt = t('storyAlts')[storyIndex] || t('storyPage')(storyIndex + 1,comicPageCount);
+    if (previous !== file) {
+      img.hidden = false;
+      $('storyError').hidden = true;
+      img.src = file;
+    }
+    $('storyCount').textContent = (storyIndex + 1) + ' / ' + comicPageCount;
+    $('storyCount').setAttribute('aria-label', t('storyPage')(storyIndex + 1,comicPageCount));
+    $('storyPrev').disabled = storyIndex === 0;
+    $('storyNext').disabled = storyIndex === comicPageCount - 1;
+    if ($('storyDialog').open) preloadStoryNeighbors();
+  }
+  function changeStoryPage(direction) {
+    const next = storyIndex + direction;
+    if (next < 0 || next >= comicPageCount) return;
+    if (!$('storyTurningPage').hidden) return;
+    storyIndex = next;
+    renderStoryPage(direction);
+    $('storyDialog').scrollTop = 0;
+  }
   function applyLang() {
     document.documentElement.lang = S.lang;
     document.title = t('doc');
     document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     document.querySelectorAll('[data-tp]').forEach(e => { e.placeholder = t(e.dataset.tp); });
     document.querySelectorAll('[data-talt]').forEach(e => { e.alt = t(e.dataset.talt); });
-    const comicFile = S.lang === 'eu' ? 'komikia.jpeg' : 'comic.jpeg';
-    const storyImage = $('storyImage');
-    if (storyImage.getAttribute('src') !== comicFile) {
-      storyImage.hidden = false;
-      $('storyError').hidden = true;
-      storyImage.src = comicFile;
-    }
+    renderStoryPage();
+    $('storyPrev').setAttribute('aria-label', t('storyPrev'));
+    $('storyNext').setAttribute('aria-label', t('storyNext'));
     $('storyOpen').setAttribute('aria-label', t('storyOpen'));
     $('storyClose').setAttribute('aria-label', t('storyClose'));
     $('albumCamera').setAttribute('aria-label', t('albumCamera'));
@@ -545,8 +611,11 @@ body:has(.thx[open]){overflow:hidden}
       if (storyDialog.open || storyOpen.classList.contains('is-turning')) return;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const reveal = () => {
+        storyIndex = 0;
+        renderStoryPage();
         storyDialog.showModal();
         storyDialog.scrollTop = 0;
+        preloadStoryNeighbors();
       };
       if (reduced) reveal();
       else {
@@ -555,6 +624,26 @@ body:has(.thx[open]){overflow:hidden}
         setTimeout(() => storyOpen.classList.remove('is-turning'), 510);
       }
     });
+    $('storyPrev').addEventListener('click', () => changeStoryPage(-1));
+    $('storyNext').addEventListener('click', () => changeStoryPage(1));
+    storyDialog.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changeStoryPage(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+    let touchOrigin = null;
+    $('storyLeaf').addEventListener('touchstart', e => {
+      touchOrigin = e.touches.length === 1 ? {x:e.touches[0].clientX,y:e.touches[0].clientY} : null;
+    }, {passive:true});
+    $('storyLeaf').addEventListener('touchend', e => {
+      if (!touchOrigin || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchOrigin.x;
+      const dy = e.changedTouches[0].clientY - touchOrigin.y;
+      touchOrigin = null;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) changeStoryPage(dx < 0 ? 1 : -1);
+    }, {passive:true});
+    $('storyLeaf').addEventListener('touchcancel', () => {touchOrigin=null;}, {passive:true});
     $('storyClose').addEventListener('click', () => storyDialog.close());
     $('storyBack').addEventListener('click', () => storyDialog.close());
     storyDialog.addEventListener('click', e => {
@@ -564,6 +653,7 @@ body:has(.thx[open]){overflow:hidden}
       }
     });
     storyDialog.addEventListener('close', () => {
+      stopStoryTurn();
       storyOpen.classList.remove('is-turning');
       storyOpen.focus({preventScroll:true});
     });
